@@ -10,7 +10,7 @@ ARK är en plattform som i första hand fungerar offline för att bevara, unders
 
 Ett tekniskt dokument räcker sällan på egen hand. ARK för samman källan, versionen, 3D-modellen, arbetsbeskrivningar, granskningshistorik och observationer i en portabel kunskapskapsel. Mottagaren kan använda materialet lokalt utan ständig internetanslutning eller en obligatorisk central server.
 
-**Status:** privat teknisk förhandsversion 0.5.1 för Windows x64. Den inbyggda verifieringen klarades; den föregående nya Windows-användarprofilen klarade installation, uppgradering, start och standardavinstallation med bevarad syntetisk SQLite-databas och testfil. Det kompakta installationspaketet på 4,86 MB byggdes från exakt CI-binär och ARK:s uppdateringssignatur verifierades oberoende mot ägarens publika nyckel. Det är inte Authenticode-signerat; ingen offentlig GitHub-version eller verklig signerad uppdatering har publicerats eller genomförts. Tester på oberoende fysiska enheter, ren Windows utan nät och fysisk optik återstår. Detta är inte ett certifierat industrisystem.
+**Status:** teknisk förhandsversion 0.5.1 för Windows x64, godkänd för offentlig distribution. [Ladda ner versionen](https://github.com/r2bb1tDev/ARK/releases/tag/v0.5.1). Den inbyggda verifieringen klarades; en tidigare ny Windows-profil klarade installation, uppgradering, start och standardavinstallation med bevarade testdata. Det kompakta paketet på 4,86 MB byggdes från exakt CI-binär och uppdateringssignaturen verifierades oberoende. Det är inte Authenticode-signerat. Verklig signerad uppgradering, oberoende fysiska enheter, ren Windows utan nät och fysisk optik är ännu inte verifierade. Detta är inte ett certifierat industrisystem.
 
 ## Arkitektur och funktioner
 

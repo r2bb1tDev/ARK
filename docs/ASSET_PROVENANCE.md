@@ -38,3 +38,7 @@ Fonts referenced by system name are not font binaries distributed with the proje
 - Disclosure review: all five private workflow run log archives available (20 text entries, 646,602 characters total); no matches for targeted personal-profile/email, private-key markers or common credential/token patterns. This targeted scan is not an exhaustive security or license audit. Public release still requires explicit owner authorization and asset rights confirmation. Independent physical and disconnected clean-OS tests remain separate; physical HoloStation optics are research.
 - RU: подписанный пакет обновлений 0.5.1 подготовлен и независимо проверен; публичного выпуска, подписи Authenticode и реального обновления через GitHub пока нет.
 - SV: det signerade uppdateringspaketet 0.5.1 är förberett och oberoende verifierat. Ingen offentlig version, Authenticode-signatur eller verklig uppdatering via GitHub har ännu genomförts.
+
+## 2026-12-25 - owner authorization
+
+The project owner confirmed distribution rights for EDU-001, the original project icon and both HoloStation Phone test PNGs and approved public distribution of the reviewed 0.5.1 technical preview. This does not constitute independent trademark clearance or an industrial safety certification.

@@ -57,3 +57,7 @@ Svenska: en separat utvecklingskandidat med manuella uppdateringar och versionsb
 - Disclosure review: all five private workflow run log archives available (20 text entries, 646,602 characters total); no matches for targeted personal-profile/email, private-key markers or common credential/token patterns. This targeted scan is not an exhaustive security or license audit. Public release still requires explicit owner authorization and asset rights confirmation. Independent physical and disconnected clean-OS tests remain separate; physical HoloStation optics are research.
 - RU: подписанный пакет обновлений 0.5.1 подготовлен и независимо проверен; публичного выпуска, подписи Authenticode и реального обновления через GitHub пока нет.
 - SV: det signerade uppdateringspaketet 0.5.1 är förberett och oberoende verifierat. Ingen offentlig version, Authenticode-signatur eller verklig uppdatering via GitHub har ännu genomförts.
+
+## 2026-12-25 - public technical preview authorization
+
+Owner approved public distribution of the exact reviewed signed candidate, under Apache-2.0 subject to third-party notices. Binary source commit: 2272520f4475914a3f6c88e4a3d7a106ccab81ba. Later commits change documentation only. The first release is not proof of a real signed upgrade or physical optics.

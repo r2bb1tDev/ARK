@@ -10,7 +10,7 @@ ARK is an offline-first technical knowledge platform designed to preserve, inspe
 
 A technical document alone is rarely enough. ARK connects the source, revision, 3D model, procedures, verification history, and observations in a portable knowledge capsule. A recipient can inspect the contents locally, without a permanent Internet connection or dependence on a central server.
 
-**Status:** private Windows x64 technical preview candidate 0.5.1. Native verification passed; the previous fresh hosted Windows profile passed installation, upgrade, startup and default uninstall with synthetic SQLite/file retention. The 4.86 MB compact setup was built from exact CI bytes and its ARK updater signature was independently verified against the owner's public key. It is not Authenticode-signed; no public GitHub release or live signed update has occurred. Independent physical devices, disconnected clean-OS acceptance and physical optics remain unverified. This is not a certified industrial system.
+**Status:** Windows x64 technical preview 0.5.1, approved for public distribution. [Download the release](https://github.com/r2bb1tDev/ARK/releases/tag/v0.5.1). Native verification passed; an earlier fresh hosted Windows profile passed installation, upgrade, startup and default uninstall with synthetic SQLite/file retention. The 4.86 MB compact setup was built from exact CI bytes and its ARK updater signature was independently verified. Not Authenticode-signed; live signed upgrade, independent physical devices, disconnected clean-OS acceptance and physical optics remain unverified. This is not a certified industrial system.
 
 ## Architecture and capabilities
 
