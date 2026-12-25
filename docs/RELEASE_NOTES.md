@@ -15,3 +15,10 @@
 ## Svenska
 
 Den första tekniska kandidaten 0.5.0 har ännu inte byggts eller publicerats. Den kombinerar funktionerna i lokalt verifierade 0.4.35 med trespråkig dokumentation, dokumenterat materialursprung och kontrollerbar licensinformation. Windows-verifiering krävs före publicering. Fysiska modeller, luftbilder, volymetriska hologram och installation på separata enheter är ännu inte verifierade. WebView2 Runtime krävs; programmet är osignerat. Egen kod omfattas av Apache-2.0; tredjepartslicenser bevaras.
+
+## ARK 0.5.1 — development candidate
+This branch adds an optional, manually requested update channel to the verified 0.5.0 core. The public channel is deliberately disabled in unsigned development builds. A real update requires a separately controlled publisher key, signed version-bound package, and an authorized release feed. No user archive or peer identity is sent to GitHub. Not yet native-verified or released.
+
+Русский: добавлена отдельная разработка обновлений с проверкой подписанной версии; публичный канал отключён до проверки и разрешения на выпуск.
+
+Svenska: en separat utvecklingskandidat med manuella uppdateringar och versionsbunden signaturkontroll; den offentliga kanalen är avstängd tills verifiering och publiceringsbeslut.

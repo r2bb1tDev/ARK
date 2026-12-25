@@ -1,8 +1,8 @@
 {
   "schema": "ARK-THIRD-PARTY-NOTICES-DRAFT-1",
-  "version": "0.4.35",
+  "version": "0.5.1",
   "target": "x86_64-pc-windows-msvc",
-  "lock_sha256": "a34ea06e6adc188b851cc885bb283f25aec4560a0450de807550598f56531895",
+  "lock_sha256": "270f3436aa558fb12066caf087b56f889372aa8a9bca24da1eaba42bed9091c1",
   "scope": "Target-filtered Cargo declarations, cached literal root license/notice files, upstream exact-revision fallbacks; includes conservative build dependencies, not final linkage audit. Preliminary, not legal clearance.",
   "packages": [
     {
@@ -4753,6 +4753,580 @@
           "sha256": "bf7017a73a95ea63bf3716b13ec2bcd79c92942356e3408c6fb66332bad6d977"
         }
       ]
+    },
+    {
+      "version": "1.1.2",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "origin": "cached crate",
+          "file": "license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "origin": "cached crate",
+          "file": "license-texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt"
+        },
+        {
+          "original": "LICENSE-THIRD-PARTY",
+          "sha256": "6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5",
+          "origin": "cached crate",
+          "file": "license-texts/6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5.txt"
+        }
+      ],
+      "name": "atomic-waker",
+      "declared_license": "Apache-2.0 OR MIT"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-channel",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-core",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-io",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-macro",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-sink",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-task",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.34",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+          "origin": "cached crate",
+          "file": "license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+          "origin": "cached crate",
+          "file": "license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt"
+        }
+      ],
+      "name": "futures-util",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "1.1.0",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab",
+          "origin": "cached crate",
+          "file": "license-texts/248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab.txt"
+        }
+      ],
+      "name": "http-body",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.1.5",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab",
+          "origin": "cached crate",
+          "file": "license-texts/248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab.txt"
+        }
+      ],
+      "name": "http-body-util",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "1.10.1",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "origin": "cached crate",
+          "file": "license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3",
+          "origin": "cached crate",
+          "file": "license-texts/391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3.txt"
+        }
+      ],
+      "name": "httparse",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "1.13.1",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "2d01890414494742ba4a509fcec8efa40f6d8be22cbd72be7cff08d6fda4ec89",
+          "origin": "cached crate",
+          "file": "license-texts/2d01890414494742ba4a509fcec8efa40f6d8be22cbd72be7cff08d6fda4ec89.txt"
+        }
+      ],
+      "name": "hyper",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.27.11",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "origin": "cached crate",
+          "file": "license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt"
+        },
+        {
+          "original": "LICENSE-ISC",
+          "sha256": "7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4",
+          "origin": "cached crate",
+          "file": "license-texts/7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c",
+          "origin": "cached crate",
+          "file": "license-texts/709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c.txt"
+        }
+      ],
+      "name": "hyper-rustls",
+      "declared_license": "Apache-2.0 OR ISC OR MIT"
+    },
+    {
+      "version": "0.1.22",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "9e0a97848ea543aef745c98e84fde696a9a3e0735538f6daefdd3cb1942effc1",
+          "origin": "cached crate",
+          "file": "license-texts/9e0a97848ea543aef745c98e84fde696a9a3e0735538f6daefdd3cb1942effc1.txt"
+        }
+      ],
+      "name": "hyper-util",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "2.12.3",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "87d9feb9238c6bd8e0024fc4733b06cff036f89f36d93b7df1c8a0549bbb7a5b",
+          "origin": "cached crate",
+          "file": "license-texts/87d9feb9238c6bd8e0024fc4733b06cff036f89f36d93b7df1c8a0549bbb7a5b.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "47dc9ff29128ddfb4d6a0435383c9f89120bc374dbcc1dd00b933a0b28aa7865",
+          "origin": "cached crate",
+          "file": "license-texts/47dc9ff29128ddfb4d6a0435383c9f89120bc374dbcc1dd00b933a0b28aa7865.txt"
+        }
+      ],
+      "name": "ipnet",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.3.2",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "132c29abfda6983b0e0754478b00b29b2653d8fc39e5a0092cfc67075f692f44",
+          "origin": "cached crate",
+          "file": "license-texts/132c29abfda6983b0e0754478b00b29b2653d8fc39e5a0092cfc67075f692f44.txt"
+        }
+      ],
+      "name": "minisign-verify",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.13.5",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "751963a8b88c0e3a9f27e98933079fbcf09b9998b2c13ac49c2e4d58444520d6",
+          "origin": "cached crate",
+          "file": "license-texts/751963a8b88c0e3a9f27e98933079fbcf09b9998b2c13ac49c2e4d58444520d6.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "dd87e27dfbaa888cb77ea34592648a7743636b8dce07e49543bddda0fcfc73bc",
+          "origin": "cached crate",
+          "file": "license-texts/dd87e27dfbaa888cb77ea34592648a7743636b8dce07e49543bddda0fcfc73bc.txt"
+        }
+      ],
+      "name": "reqwest",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.7.1",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "origin": "cached crate",
+          "file": "license-texts/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "1c7cf76689c837a68ed8d704994e52a0f2940c087958f860d17f3186afbdcc0c",
+          "origin": "cached crate",
+          "file": "license-texts/1c7cf76689c837a68ed8d704994e52a0f2940c087958f860d17f3186afbdcc0c.txt"
+        }
+      ],
+      "name": "rustls-platform-verifier",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.4.12",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18",
+          "origin": "cached crate",
+          "file": "license-texts/8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18.txt"
+        }
+      ],
+      "name": "slab",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "1.0.3",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "origin": "cached crate",
+          "file": "license-texts/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt"
+        }
+      ],
+      "name": "sync_wrapper",
+      "declared_license": "Apache-2.0"
+    },
+    {
+      "version": "2.14.1",
+      "license_files": [
+        {
+          "original": "LICENSE_APACHE-2.0",
+          "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9",
+          "origin": "cached crate",
+          "file": "license-texts/0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9.txt"
+        },
+        {
+          "original": "LICENSE_MIT",
+          "sha256": "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607",
+          "origin": "cached crate",
+          "file": "license-texts/89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607.txt"
+        },
+        {
+          "original": "LICENSE.spdx",
+          "sha256": "eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef",
+          "origin": "cached crate",
+          "file": "license-texts/eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef.txt"
+        }
+      ],
+      "name": "tauri-plugin-updater",
+      "declared_license": "Apache-2.0 OR MIT"
+    },
+    {
+      "version": "0.26.6",
+      "license_files": [
+        {
+          "original": "LICENSE-APACHE",
+          "sha256": "cc117d90b498b32b11a886f279b359da16a73c3b01efbb2f5cc004b20262334e",
+          "origin": "cached crate",
+          "file": "license-texts/cc117d90b498b32b11a886f279b359da16a73c3b01efbb2f5cc004b20262334e.txt"
+        },
+        {
+          "original": "LICENSE-MIT",
+          "sha256": "e20fa2b8e0a2565f24a792b94b4bf4b6c2b9d36f781d8a9516e218a036e6677a",
+          "origin": "cached crate",
+          "file": "license-texts/e20fa2b8e0a2565f24a792b94b4bf4b6c2b9d36f781d8a9516e218a036e6677a.txt"
+        }
+      ],
+      "name": "tokio-rustls",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.7.20",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552",
+          "origin": "cached crate",
+          "file": "license-texts/253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552.txt"
+        }
+      ],
+      "name": "tokio-util",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.5.3",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482",
+          "origin": "cached crate",
+          "file": "license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt"
+        }
+      ],
+      "name": "tower",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.6.11",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "5049cf464977eff4b4fcfa7988d84e74116956a3eb9d5f1d451b3f828f945233",
+          "origin": "cached crate",
+          "file": "license-texts/5049cf464977eff4b4fcfa7988d84e74116956a3eb9d5f1d451b3f828f945233.txt"
+        }
+      ],
+      "name": "tower-http",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.3.3",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482",
+          "origin": "cached crate",
+          "file": "license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt"
+        }
+      ],
+      "name": "tower-layer",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.3.3",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482",
+          "origin": "cached crate",
+          "file": "license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt"
+        }
+      ],
+      "name": "tower-service",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.1.45",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1",
+          "origin": "cached crate",
+          "file": "license-texts/898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1.txt"
+        }
+      ],
+      "name": "tracing",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.1.37",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1",
+          "origin": "cached crate",
+          "file": "license-texts/898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1.txt"
+        },
+        {
+          "original": "src/spin/LICENSE",
+          "sha256": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79",
+          "origin": "cached crate",
+          "file": "license-texts/58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79.txt"
+        }
+      ],
+      "name": "tracing-core",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.2.5",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb",
+          "origin": "cached crate",
+          "file": "license-texts/c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb.txt"
+        }
+      ],
+      "name": "try-lock",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.3.2",
+      "license_files": [
+        {
+          "original": "LICENSE",
+          "sha256": "a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da",
+          "origin": "cached crate",
+          "file": "license-texts/a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da.txt"
+        }
+      ],
+      "name": "want",
+      "declared_license": "MIT"
+    },
+    {
+      "version": "0.101.0",
+      "license_files": [
+        {
+          "original": "license-apache-2.0",
+          "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+          "origin": "cached crate",
+          "file": "license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt"
+        },
+        {
+          "original": "license-mit",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "origin": "cached crate",
+          "file": "license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt"
+        }
+      ],
+      "name": "windows-registry",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.101.0",
+      "license_files": [
+        {
+          "original": "license-apache-2.0",
+          "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+          "origin": "cached crate",
+          "file": "license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt"
+        },
+        {
+          "original": "license-mit",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "origin": "cached crate",
+          "file": "license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt"
+        }
+      ],
+      "name": "windows-result",
+      "declared_license": "MIT OR Apache-2.0"
+    },
+    {
+      "version": "0.101.0",
+      "license_files": [
+        {
+          "original": "license-apache-2.0",
+          "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+          "origin": "cached crate",
+          "file": "license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt"
+        },
+        {
+          "original": "license-mit",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "origin": "cached crate",
+          "file": "license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt"
+        }
+      ],
+      "name": "windows-strings",
+      "declared_license": "MIT OR Apache-2.0"
     }
   ],
   "vendor": [

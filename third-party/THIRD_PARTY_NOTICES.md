@@ -297,3 +297,42 @@ See [Mozilla MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) and [Mozilla distr
 - Optional MediaPipe / models not included in this compact candidate; separate license review required.
 - Review provenance and licensing of original models, artwork, docs, fixture and nested HoloStation ZIP. No external branding rights assumed.
 - The ARK owner must select a license and confirm the public release. No public link exists yet.
+
+## Additional dependencies for ARK 0.5.1 updater
+
+| Package | Version | Declared license | Exact license/notice text |
+|---|---|---|---|
+| atomic-waker | 1.1.2 | Apache-2.0 OR MIT | [LICENSE-APACHE](license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt); [LICENSE-MIT](license-texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt); [LICENSE-THIRD-PARTY](license-texts/6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5.txt) |
+| futures-channel | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-core | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-io | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-macro | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-sink | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-task | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| futures-util | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427.txt); [LICENSE-MIT](license-texts/6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd.txt) |
+| http-body | 1.1.0 | MIT | [LICENSE](license-texts/248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab.txt) |
+| http-body-util | 0.1.5 | MIT | [LICENSE](license-texts/248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab.txt) |
+| httparse | 1.10.1 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt); [LICENSE-MIT](license-texts/391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3.txt) |
+| hyper | 1.13.1 | MIT | [LICENSE](license-texts/2d01890414494742ba4a509fcec8efa40f6d8be22cbd72be7cff08d6fda4ec89.txt) |
+| hyper-rustls | 0.27.11 | Apache-2.0 OR ISC OR MIT | [LICENSE-APACHE](license-texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt); [LICENSE-ISC](license-texts/7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4.txt); [LICENSE-MIT](license-texts/709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c.txt) |
+| hyper-util | 0.1.22 | MIT | [LICENSE](license-texts/9e0a97848ea543aef745c98e84fde696a9a3e0735538f6daefdd3cb1942effc1.txt) |
+| ipnet | 2.12.3 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/87d9feb9238c6bd8e0024fc4733b06cff036f89f36d93b7df1c8a0549bbb7a5b.txt); [LICENSE-MIT](license-texts/47dc9ff29128ddfb4d6a0435383c9f89120bc374dbcc1dd00b933a0b28aa7865.txt) |
+| minisign-verify | 0.3.2 | MIT | [LICENSE](license-texts/132c29abfda6983b0e0754478b00b29b2653d8fc39e5a0092cfc67075f692f44.txt) |
+| reqwest | 0.13.5 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/751963a8b88c0e3a9f27e98933079fbcf09b9998b2c13ac49c2e4d58444520d6.txt); [LICENSE-MIT](license-texts/dd87e27dfbaa888cb77ea34592648a7743636b8dce07e49543bddda0fcfc73bc.txt) |
+| rustls-platform-verifier | 0.7.1 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt); [LICENSE-MIT](license-texts/1c7cf76689c837a68ed8d704994e52a0f2940c087958f860d17f3186afbdcc0c.txt) |
+| slab | 0.4.12 | MIT | [LICENSE](license-texts/8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18.txt) |
+| sync_wrapper | 1.0.3 | Apache-2.0 | [LICENSE](license-texts/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt) |
+| tauri-plugin-updater | 2.14.1 | Apache-2.0 OR MIT | [LICENSE_APACHE-2.0](license-texts/0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9.txt); [LICENSE_MIT](license-texts/89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607.txt); [LICENSE.spdx](license-texts/eb8a6c84630461b352badcab1dbe5d0168c56d377358b2b8c86b51003272d5ef.txt) |
+| tokio-rustls | 0.26.6 | MIT OR Apache-2.0 | [LICENSE-APACHE](license-texts/cc117d90b498b32b11a886f279b359da16a73c3b01efbb2f5cc004b20262334e.txt); [LICENSE-MIT](license-texts/e20fa2b8e0a2565f24a792b94b4bf4b6c2b9d36f781d8a9516e218a036e6677a.txt) |
+| tokio-util | 0.7.20 | MIT | [LICENSE](license-texts/253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552.txt) |
+| tower | 0.5.3 | MIT | [LICENSE](license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt) |
+| tower-http | 0.6.11 | MIT | [LICENSE](license-texts/5049cf464977eff4b4fcfa7988d84e74116956a3eb9d5f1d451b3f828f945233.txt) |
+| tower-layer | 0.3.3 | MIT | [LICENSE](license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt) |
+| tower-service | 0.3.3 | MIT | [LICENSE](license-texts/4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482.txt) |
+| tracing | 0.1.45 | MIT | [LICENSE](license-texts/898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1.txt) |
+| tracing-core | 0.1.37 | MIT | [LICENSE](license-texts/898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1.txt); [src/spin/LICENSE](license-texts/58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79.txt) |
+| try-lock | 0.2.5 | MIT | [LICENSE](license-texts/c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb.txt) |
+| want | 0.3.2 | MIT | [LICENSE](license-texts/a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da.txt) |
+| windows-registry | 0.101.0 | MIT OR Apache-2.0 | [license-apache-2.0](license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt); [license-mit](license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt) |
+| windows-result | 0.101.0 | MIT OR Apache-2.0 | [license-apache-2.0](license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt); [license-mit](license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt) |
+| windows-strings | 0.101.0 | MIT OR Apache-2.0 | [license-apache-2.0](license-texts/c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b.txt); [license-mit](license-texts/c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383.txt) |

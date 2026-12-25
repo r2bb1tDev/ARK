@@ -15,6 +15,8 @@ $flags=@('--locked','--manifest-path','src-tauri/Cargo.toml');if($Offline){$flag
 foreach($file in Get-ChildItem -LiteralPath 'frontend' -Filter '*.js' -File){& node --check $file.FullName;if($LASTEXITCODE -ne 0){throw "JS syntax failure ($($file.Name))"}}
 & node tools/test-gesture-controller.mjs
 if($LASTEXITCODE -ne 0){throw 'Gesture controller test failed'}
+& node tools/test-release-update-ui.cjs
+if($LASTEXITCODE -ne 0){throw 'Release update UI test failed'}
 & $cargo test @flags
 if($LASTEXITCODE -ne 0){throw 'Rust tests failed'}
 $profile='release';$buildFlags=@('--release')
