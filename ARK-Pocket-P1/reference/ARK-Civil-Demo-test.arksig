@@ -1,0 +1,8 @@
+{
+  "bytes": 11212,
+  "kind": "arkcapsule",
+  "public_key": "4affaa2e068b84f619d58b840cf40e4e1253d2eda733218e51d183b651cf5134",
+  "schema": "ARK-SIG-1",
+  "sha256": "29ba83472b710e29d53d6a4605750d40c299b34ac8ddbea7589b1e1f4955deeb",
+  "signature": "3db91baf358b6deed3b1380d3f311d7e8763ecd1b0852d1c7ed3455d7ead996024cd62eecee50f12f7829f01ad567ff548242d392ae58518a60c689afac08305"
+}

@@ -1,0 +1,40 @@
+{
+  "productName": "ARK Workstation",
+  "version": "0.5.0",
+  "identifier": "com.ark.workstation",
+  "build": {
+    "frontendDist": "../frontend"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ARK Workstation 0.5.0",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 760,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "publisher": "ARK",
+    "shortDescription": "Offline technical knowledge workstation",
+    "longDescription": "ARK Workstation stores, organizes and verifies local educational technical knowledge.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

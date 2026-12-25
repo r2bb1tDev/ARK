@@ -1,0 +1,34 @@
+/src-tauri/target/
+/node_modules/
+/.qa/
+*.tmp
+*.log
+/.ark-data/
+/dist/
+/ARK Preview*.exe
+
+# Local output and private archive material (never stage or publish automatically)
+/ci-output/
+*.out
+*.err
+*.pk8
+*.arksig
+*.arkpack
+*.arkbackup
+*.arkobject
+*.arkdelta
+*.arkbits
+*.arkindex
+*.arkchunks
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+.env.*
+/identity/
+
+*.arkcapsule
+
+# Private application draft, never publish
+/ARK_OPENAI_SUPPORT_PROPOSAL_EN.md

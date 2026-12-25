@@ -1,0 +1,42 @@
+[
+  {
+    "package_path": "libsqlite3-sys-0.30.1/sqlcipher/LICENSE",
+    "file": "nested-notices/libsqlite3-sys-0.30.1/sqlcipher/LICENSE",
+    "sha256": "ea4fcb309f14a22065e1ea45362d494d320012249ed865fe9c7c0946db754131"
+  },
+  {
+    "package_path": "regex-syntax-0.8.12/src/unicode_tables/LICENSE-UNICODE",
+    "file": "nested-notices/regex-syntax-0.8.12/src/unicode_tables/LICENSE-UNICODE",
+    "sha256": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3"
+  },
+  {
+    "package_path": "rfd-0.18.0/src/backend/xdg_desktop_portal/window_identifier/LICENSE",
+    "file": "nested-notices/rfd-0.18.0/src/backend/xdg_desktop_portal/window_identifier/LICENSE",
+    "sha256": "ae26bc7b1bc91fb8648f6a298decbb1a77090a56c9d04e2c23b8365e5f54acb5"
+  },
+  {
+    "package_path": "ring-0.17.14/src/polyfill/once_cell/LICENSE-APACHE",
+    "file": "nested-notices/ring-0.17.14/src/polyfill/once_cell/LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+  },
+  {
+    "package_path": "ring-0.17.14/src/polyfill/once_cell/LICENSE-MIT",
+    "file": "nested-notices/ring-0.17.14/src/polyfill/once_cell/LICENSE-MIT",
+    "sha256": "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc"
+  },
+  {
+    "package_path": "ring-0.17.14/third_party/fiat/LICENSE",
+    "file": "nested-notices/ring-0.17.14/third_party/fiat/LICENSE",
+    "sha256": "9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f"
+  },
+  {
+    "package_path": "zstd-sys-2.2.1+zstd.1.6.0/zstd/COPYING",
+    "file": "nested-notices/zstd-sys-2.2.1+zstd.1.6.0/zstd/COPYING",
+    "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+  },
+  {
+    "package_path": "zstd-sys-2.2.1+zstd.1.6.0/zstd/LICENSE",
+    "file": "nested-notices/zstd-sys-2.2.1+zstd.1.6.0/zstd/LICENSE",
+    "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+  }
+]

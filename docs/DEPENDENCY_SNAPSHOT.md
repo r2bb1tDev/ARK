@@ -1,0 +1,2 @@
+# Version and dependency lock
+The original third-party notice companion was audited for Windows x64 0.4.35. In the 0.5.0 candidate, only the ark-workstation package version in Cargo.lock has changed; all registry dependency entries and checksums remain identical. The companion retains its original audit snapshot and documents this distinction. Candidate is not yet a verified binary.

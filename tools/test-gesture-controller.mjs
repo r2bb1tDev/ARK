@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+await import('../frontend/gesture-core.js');
+const {Clutch,sampleFromLandmarks}=globalThis.ArkGestureCore;
+const cases=[];const check=(name,fn)=>{fn();cases.push(name)};
+let p=(x=.5,y=.5,ratio=.15)=>({x,y,ratio});
+const ready=c=>{c.feed(p(.5,.5,.7),0);c.feed(p(),40);c.feed(p(),80);c.feed(p(),120)};
+check('No movement without deliberate open then sustained pinch',()=>{let c=new Clutch();for(let i=0;i<5;i++)assert.equal(c.feed(p(.5+i*.01,.5),i*40),null);assert.equal(c.state,'waiting-open')});
+check('Open hand and three frames arm only, no jump',()=>{let c=new Clutch();ready(c);assert.equal(c.state,'clutched');assert.equal(c.feed(p(.501,.501),160),null)});
+check('Clutched horizontal and vertical movement produces bounded model action',()=>{let c=new Clutch();ready(c);let a=c.feed(p(.54,.53),160);assert(a.yaw>0&&a.yaw<=.2&&a.pitch>0&&a.pitch<=.15&&a.zoomFactor===1)});
+check('Release stops and requires re-clutch',()=>{let c=new Clutch();ready(c);assert.equal(c.feed(p(.6,.5,.6),160),null);assert.equal(c.feed(p(.65,.5),200),null);assert.equal(c.state,'arming')});
+check('Tracking loss disarms and reacquisition held pinch cannot move',()=>{let c=new Clutch();ready(c);assert.equal(c.feed(null,160),null);for(let t=200;t<400;t+=40)assert.equal(c.feed(p(.6,.5),t),null);assert.equal(c.state,'waiting-open')});
+check('Stale timestamps and frame gap fail closed',()=>{let c=new Clutch();ready(c);assert.equal(c.feed(p(.55,.5),100),null);assert.equal(c.state,'waiting-open');c.reset();ready(c);assert.equal(c.feed(p(.55,.5),500),null);assert.equal(c.state,'waiting-open')});
+check('Large jump fails closed',()=>{let c=new Clutch();ready(c);assert.equal(c.feed(p(.85,.5),160),null);assert.equal(c.state,'waiting-open')});
+check('Zoom mode uses only zoom factor and reset requires open',()=>{let c=new Clutch();ready(c);c.setMode('zoom');assert.equal(c.feed(p(.5,.4),0),null);c.reset();ready(c);let a=c.feed(p(.5,.46),160);assert(a.zoomFactor>1&&a.yaw===0&&a.pitch===0)});
+check('Invalid coordinates and NaN rejected',()=>{let c=new Clutch();ready(c);assert.equal(c.feed(p(NaN,.5),160),null);assert.equal(c.feed(p(1.5,.5),200),null)});
+check('Landmark adapter measures normalized pinch and rejects malformed inputs',()=>{let pts=Array.from({length:21},()=>({x:.5,y:.5}));pts[0]={x:.5,y:.7};pts[9]={x:.5,y:.5};pts[5]={x:.4,y:.5};pts[17]={x:.6,y:.5};pts[4]={x:.48,y:.4};pts[8]={x:.49,y:.4};let s=sampleFromLandmarks(pts,1);assert(s&&s.ratio<.1&&s.x>.48);assert.equal(sampleFromLandmarks(pts.slice(0,20)),null);pts[8]={x:Infinity,y:.4};assert.equal(sampleFromLandmarks(pts,1),null)});
+console.log(JSON.stringify({status:'PASS',checks:cases,scope:'Synthetic normalized landmarks and camera-independent model-only clutch. No live hand tracking claim.'}));

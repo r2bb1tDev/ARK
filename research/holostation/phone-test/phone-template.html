@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__SCRIPT_SHA__'; style-src '__STYLE_SHA__'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#000000"><title>ARK HoloStation — Phone P0</title><style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#a8e7e0;font:15px system-ui,sans-serif;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#controls{position:absolute;bottom:0;left:0;right:0;background:#091c20ed;border-top:1px solid #34706e;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}#controls[hidden]{display:none}button,select{border:1px solid #426e6f;border-radius:6px;padding:8px 11px;background:#10292e;color:#b9ffef;min-height:44px;font:inherit}button[aria-pressed=true]{background:#24655f}#hint{width:100%;text-align:center;font-size:12px;color:#a5c4c0}#touch{position:absolute;top:8px;right:9px;color:#6baca5;font-size:12px;pointer-events:none}#touch[hidden]{display:none}#controls label{display:flex;align-items:center;gap:6px}
+</style></head><body><canvas id="screen" aria-label="Учебный режим HoloStation" tabindex="0"></canvas><div id="touch">Коснись экрана для меню</div><div id="controls"><div id="hint">ARK HOLOSTATION / PHONE P0 · Для отражения, не настоящая голограмма. Поверни телефон горизонтально.</div><button id="model" aria-pressed="true">3D</button><button id="cal" aria-pressed="false">Калибровка</button><button id="pause">Пауза</button><label>Отражение<select id="mirror"><option value="direct">Нет</option><option value="x">X</option><option value="y">Y</option><option value="xy">XY</option></select></label><button id="full">Во весь экран</button><button id="hide">Скрыть меню</button></div><script>
+"use strict";
+const faces=__MESH__,cv=document.getElementById("screen"),ctx=cv.getContext("2d"),controls=document.getElementById("controls"),touch=document.getElementById("touch");
+let mode="model",mirror="direct",playing=true,yaw=-.48,pitch=.38,zoom=1,last=0,down=null;
+function resize(){const d=Math.min(devicePixelRatio||1,2),w=Math.max(2,Math.round(innerWidth*d)),h=Math.max(2,Math.round(innerHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}draw()}
+function draw(){const W=cv.width,H=cv.height,S=Math.min(W,H);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.scale(mirror.includes("x")?-1:1,mirror.includes("y")?-1:1);ctx.translate(-W/2,-H/2);
+ if(mode==="calibration"){calibrate(W,H,S)}else{model(W,H,S)}
+ ctx.restore()}
+function line(x1,y1,x2,y2,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function label(s,x,y,size,color="#91fff1",align="center"){ctx.font="600 "+size+"px system-ui";ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function calibrate(W,H,S){const m=S*.1,a=S*.055,g="#158d85",c="#9afff0",b=S*.008;ctx.strokeStyle=g;ctx.lineWidth=b*.65;ctx.strokeRect(m,m,W-2*m,H-2*m);for(let n=1;n<8;n++){const x=m+(W-2*m)*n/8,y=m+(H-2*m)*n/8;line(x,m,x,H-m,"#0b3836",b*.3);line(m,y,W-m,y,"#0b3836",b*.3)}
+ line(W/2-S*.12,H/2,W/2+S*.12,H/2,c,b);line(W/2,H/2-S*.12,W/2,H/2+S*.12,c,b);
+ ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(m+a,m);ctx.lineTo(m,m+a*1.6);ctx.lineTo(m+a*2,m+a*1.6);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.arc(W-m-a,m+a,a*.85,0,Math.PI*2);ctx.fill();ctx.fillRect(m,H-m-a*1.6,a*1.6,a*1.6);
+ ctx.beginPath();ctx.moveTo(W-m-a,H-m-a*2);ctx.lineTo(W-m,H-m-a);ctx.lineTo(W-m-a,H-m);ctx.lineTo(W-m-a*2,H-m-a);ctx.closePath();ctx.fill();
+ label("A",m+a,m+a*2.3,S*.045,c);label("B",W-m-a,m+a*2.3,S*.045,c);label("C",m+a,H-m-a*2.4,S*.045,c);label("D",W-m-a,H-m-a*2.4,S*.045,c);
+ label("TOP ↑",W/2,m+a*.9,S*.047,c);label("ARK →",W/2,H/2+S*.21,S*.06,c);
+ const sw=S*.054,total=sw*8;for(let i=0;i<8;i++){const v=Math.round(i*255/7);ctx.fillStyle="rgb("+v+","+v+","+v+")";ctx.fillRect(W/2-total/2+i*sw,H-m-S*.07,sw*.92,S*.055)}
+}
+function model(W,H,S){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),sc=S*.63*zoom;const pr=q=>{const x=q[0],y=q[1],z=q[2],a=x*cy+z*sy,b=-x*sy+z*cy;return [a,y*cp-b*sp,y*sp+b*cp]};const list=faces.map(f=>{const p=f.map(pr);return {p,d:(p[0][2]+p[1][2]+p[2][2])/3}}).sort((a,b)=>a.d-b.d);for(const {p} of list){const u=p[1].map((x,i)=>x-p[0][i]),v=p[2].map((x,i)=>x-p[0][i]),nz=u[0]*v[1]-u[1]*v[0],nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],l=Math.abs(nz)/(Math.hypot(nx,ny,nz)||1);ctx.fillStyle="rgba("+Math.round(8+12*l)+","+Math.round(45+80*l)+","+Math.round(49+90*l)+",0.9)";ctx.strokeStyle="rgba(107,255,234,"+(.2+.53*l)+")";ctx.lineWidth=Math.max(.6,S*.0014);ctx.beginPath();for(let i=0;i<3;i++){const x=W/2+p[i][0]*sc,y=H/2-p[i][1]*sc;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke()}
+ label("EDU-001",W/2,H*.13,S*.035,"#80e1d4");label("ARK / HOLOSTATION",W/2,H*.87,S*.045,"#c0fff3");label("OPTICAL TEST",W/2,H*.925,S*.022,"#488b83");
+}
+function tick(t){if(playing&&mode==="model"&&last&&t-last>0){yaw=(yaw+Math.min(t-last,70)*.00035)%(2*Math.PI);draw()}last=t;requestAnimationFrame(tick)}
+document.getElementById("model").onclick=()=>{mode="model";document.getElementById("model").setAttribute("aria-pressed","true");document.getElementById("cal").setAttribute("aria-pressed","false");draw()};
+document.getElementById("cal").onclick=()=>{mode="calibration";document.getElementById("model").setAttribute("aria-pressed","false");document.getElementById("cal").setAttribute("aria-pressed","true");draw()};
+document.getElementById("mirror").onchange=e=>{mirror=e.target.value;draw()};
+document.getElementById("pause").onclick=e=>{playing=!playing;e.target.textContent=playing?"Пауза":"Вращать";draw()};
+document.getElementById("hide").onclick=()=>{controls.hidden=true;touch.hidden=true};
+document.getElementById("full").onclick=async()=>{try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch{}resize()};
+cv.addEventListener("pointerdown",e=>{down={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener("pointermove",e=>{if(!down||e.pointerId!==down.id)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4){down.moved=true;if(mode==="model"){playing=false;document.getElementById("pause").textContent="Вращать";yaw+=dx*.009;pitch=Math.max(-1.25,Math.min(1.25,pitch+dy*.009));draw()}}down.x=e.clientX;down.y=e.clientY});
+cv.addEventListener("pointerup",e=>{if(down&&!down.moved){controls.hidden=!controls.hidden;touch.hidden=controls.hidden}down=null});
+cv.addEventListener("pointercancel",()=>down=null);addEventListener("resize",resize);resize();requestAnimationFrame(tick);
+</script></body></html>

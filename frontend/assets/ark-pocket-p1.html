@@ -1,0 +1,989 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fQd65HYwDJs5QEbIz4sxpVCJZJ1YwpX7NtKgX3RTkZc='; style-src 'sha256-63aZAjQAL6DvAQlCQaRK04c0uPDcvGiAvrSVcEoKvo4='; connect-src 'none'; img-src 'none'; media-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="color-scheme" content="dark"><title>ARK Pocket P1</title><style>:root {--bg:#081316;--panel:#102126;--edge:#2e4447;--ink:#dceee8;--muted:#91b3ad;--cyan:#76ddce;--gold:#c8aa73;color-scheme:dark;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -8%,#193331 0,transparent 58%),var(--bg)}header{display:flex;justify-content:space-between;align-items:center;padding:18px max(16px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--edge);gap:12px;background:#0d1d21}.brand{display:flex;align-items:center;gap:12px}.symbol{border:1px solid var(--gold);color:var(--cyan);font-size:30px;font-weight:800;line-height:48px;width:50px;text-align:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(145deg,#283d3e,#0b1318)}h1{font-size:24px;letter-spacing:3px;line-height:1.1;margin:0;color:var(--gold)}h1 span{font-size:13px;font-weight:500;letter-spacing:2px;color:var(--cyan)}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.headright{display:flex;align-items:center;gap:12px}.offline{font:11px monospace;color:var(--cyan);white-space:nowrap;letter-spacing:1px}.offline i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px #62d6bc;margin-right:5px}main{max-width:1200px;margin:0 auto;padding:24px 16px}.panel{background:linear-gradient(130deg,#14282b,#101e22);border:1px solid var(--edge);border-radius:8px;padding:20px;min-width:0;box-shadow:0 5px 25px #0003}.eyebrow{font:11px monospace;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px}h2{font-size:20px;margin:0 0 10px;font-weight:650}h3{font-size:16px;margin:8px 0;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px;margin:8px 0}label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px;margin:10px 0;min-width:0}input,select,textarea,button{font:inherit;color:var(--ink);border:1px solid #375457;background:#0a181c;border-radius:5px;padding:9px 10px;max-width:100%;min-width:0}input[type=file]{font-size:12px}input[type=file]::file-selector-button{background:#203d40;border:0;color:var(--cyan);border-radius:3px;padding:7px 9px;margin-right:8px;cursor:pointer}button{background:#183237;color:#c7e9e2;cursor:pointer;min-height:42px}button:hover{border-color:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#1d4746;color:#e5fff7;border-color:#50ac9c}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#status{border-left:3px solid var(--cyan);padding:10px;background:#0c1a1e;color:var(--cyan);overflow-wrap:anywhere}#status[data-error=true]{color:#ffb0a7;border-color:#ff887a}.banner{display:flex;justify-content:space-between;color:var(--gold);padding:12px 0;font:11px/1.5 monospace;letter-spacing:.7px;gap:12px}.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}.kv{display:grid;grid-template-columns:90px 1fr;gap:8px;font-size:13px;overflow-wrap:anywhere}.kv span,.hash dt{color:var(--muted)}.kv b{font-weight:500}details{margin:12px 0;color:var(--cyan)}summary{cursor:pointer}ul{padding-left:20px;color:var(--muted);max-height:200px;overflow:auto}.hash{font:11px/1.4 monospace;margin:10px 0}.hash dd{color:var(--ink);overflow-wrap:anywhere;margin:2px 0 9px}.hash dt{color:var(--gold)}canvas{width:100%;height:clamp(270px,40vw,440px);display:block;border:1px solid var(--edge);border-radius:6px;touch-action:none}.orbit button{flex:1;padding:7px 9px;font-size:12px}.source pre{font:14px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a191d;padding:12px;border:1px solid var(--edge);max-height:380px;overflow:auto;color:var(--ink)}mark{background:#bda574;color:#101619;border-radius:2px}textarea{width:100%;resize:vertical}.notes p{overflow-wrap:anywhere}.notes h2:nth-of-type(2){margin-top:24px}footer{max-width:1200px;margin:auto;padding:16px;color:var(--muted);font:11px monospace;letter-spacing:1px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}@media(max-width:720px){header{padding:14px 12px}.offline{display:none}header p{max-width:210px}main{padding:15px 10px}.panel{padding:15px}.inputs,.grid{grid-template-columns:1fr}.grid{gap:12px}.actions button{flex:1}.banner{font-size:10px}.brand{gap:8px}.symbol{width:40px;line-height:40px;font-size:24px}h1{font-size:21px}h1 span{font-size:11px}canvas{height:320px}input[type=file]{max-width:100%}} 
+
+.library{margin-top:14px}.libcount{font:13px monospace;color:var(--cyan);padding:8px 0}.liblist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;max-height:430px;overflow:auto}.librow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px;background:#0a191d;border:1px solid var(--edge);border-radius:5px;min-width:0}.librow button:first-child{text-align:left;overflow-wrap:anywhere;white-space:normal}.librow small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.librow[data-conflict=true]{border-color:#d4a450}.librow[data-active=true]{border-color:var(--cyan)}#library-status{font-size:13px;color:var(--cyan);overflow-wrap:anywhere}#library-status[data-error=true]{color:#ffb0a7}
+
+@media(max-width:720px){.passport .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.passport .actions button{min-width:0;white-space:normal;overflow-wrap:anywhere}}
+</style></head>
+<body><header><div class="brand"><div class="symbol" aria-hidden="true">A</div><div><h1>ARK <span>POCKET</span></h1><p data-t="sub"></p></div></div><div class="headright"><span class="offline"><i></i> OFFLINE / P1</span><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="sv">SV</option></select></div></header>
+<main><section class="panel intake"><div class="eyebrow">ARK / CAPSULE / LOCAL</div><h2 data-t="open"></h2><p class="muted" data-t="privacy"></p><div class="inputs"><label><span data-t="choose"></span><input id="capsule" type="file" accept=".arkcapsule" aria-label="Capsule"></label><label><span data-t="expected"></span><input id="expected" type="text" autocomplete="off" maxlength="64" placeholder="SHA-256"></label></div><div class="actions"><button class="primary" id="open" data-t="verify"></button><button id="clear" data-t="clear"></button></div><p class="muted" data-t="raw"></p><div role="status" id="status"></div></section>
+<section class="panel library"><div class="eyebrow">ARK / POCKET / LIBRARY</div><h2 data-t="library"></h2><p class="muted" data-t="libraryPrivacy"></p><div id="library-count" class="libcount"></div><label><span data-t="librarySearch"></span><input id="library-search" type="search" maxlength="160" data-placeholder="librarySearch"></label><div id="library-list" class="liblist"></div><div class="actions"><button id="library-add" data-t="libraryAdd"></button><button id="library-save" data-t="librarySave"></button></div><details><summary data-t="libraryImport"></summary><label><span data-t="libraryFile"></span><input type="file" id="library-file" accept=".arkpocket"></label><label><span data-t="libraryExpected"></span><input id="library-expected" maxlength="64" autocomplete="off" placeholder="SHA-256"></label><button id="library-preview" data-t="libraryPreview"></button><p class="muted" id="library-preview-status" role="status"></p><button id="library-replace" data-t="libraryReplace" disabled></button></details><div id="library-status" role="status"></div></section><div id="workspace" hidden><div class="banner"><span data-t="trust"></span><span>ARK-CAPSULE-1</span></div><div class="grid"><section class="panel passport"><div class="eyebrow">01 / DATA</div><h2 data-t="passport"></h2><h3 id="title"></h3><div class="kv"><span data-t="modelId"></span><b id="model-name"></b><span data-t="revisionLabel"></span><b id="revision"></b><span data-t="size"></span><b id="size"></b></div><details><summary data-t="parts"></summary><ul id="parts"></ul></details><div class="eyebrow">SHA-256</div><h3 data-t="integrity"></h3><dl class="hash"><dt>MANIFEST</dt><dd id="manifest"></dd><dt>MODEL</dt><dd id="model-sha"></dd><dt>SOURCE</dt><dd id="source-sha"></dd><dt>FILE</dt><dd id="file-sha"></dd></dl><div class="actions"><button id="save-capsule" data-t="saveCapsule"></button><button id="receipt" data-t="receipt"></button><button id="save-model" data-t="saveModel"></button><button id="save-source" data-t="saveSource"></button></div></section><section class="panel model"><div class="eyebrow">02 / VISUAL</div><h2 data-t="model"></h2><p id="mesh-info" class="muted"></p><canvas id="canvas" aria-label="Read-only model"></canvas><div id="model-controls"><label><span data-t="parts"></span><select id="part"></select></label><div class="actions orbit"><button data-orbit="left" data-t="left"></button><button data-orbit="right" data-t="right"></button><button data-orbit="up" data-t="up"></button><button data-orbit="down" data-t="down"></button><button data-orbit="reset" data-t="reset"></button></div><label><span data-t="zoomLabel"></span><input type="range" id="zoom" min="0.5" max="2.2" step="0.05" value="1"></label></div></section><section class="panel source"><div class="eyebrow">03 / EVIDENCE</div><h2 data-t="source"></h2><h3 id="source-title"></h3><p class="muted" id="source-reference"></p><label><span data-t="search"></span><input type="search" id="search" maxlength="160" data-placeholder="search"></label><div id="matches" class="muted"></div><pre id="source-view"></pre></section><section class="panel notes"><div class="eyebrow">04 / REVIEW</div><h2 data-t="signature"></h2><label><span>.arksig</span><input id="signature" type="file" accept=".arksig"></label><label><span data-t="fp"></span><input id="fingerprint" autocomplete="off" maxlength="64" placeholder="SHA-256"></label><button id="sig-verify" data-t="sig"></button><p class="muted" id="sig-status" role="status"></p><h2 data-t="notes"></h2><textarea id="note" maxlength="4096" rows="4" data-placeholder="notePlace"></textarea><button id="save-note" data-t="saveNote"></button><div id="cal-panel" hidden><div class="eyebrow">ARK / CAL-001 / NOMINAL MM</div><h2 data-cal="title"></h2><p class="muted" data-cal="desc"></p><label><span data-cal="part"></span><select id="cal-part"><option value="BASE">BASE</option><option value="STEP-A">STEP-A</option><option value="STEP-B">STEP-B</option></select></label><div id="cal-nominal" class="muted"></div><label><span data-cal="instrument"></span><select id="cal-instrument"><option value="ruler" data-cal="ruler"></option><option value="caliper" data-cal="caliper"></option><option value="other" data-cal="other"></option></select></label><label><span data-cal="width"></span><input id="cal-width" type="text" inputmode="decimal" maxlength="8" autocomplete="off"></label><label><span data-cal="depth"></span><input id="cal-depth" type="text" inputmode="decimal" maxlength="8" autocomplete="off"></label><label><span data-cal="height"></span><input id="cal-height" type="text" inputmode="decimal" maxlength="8" autocomplete="off"></label><p id="cal-output" class="muted" role="status"></p><button id="cal-save" data-cal="save" disabled></button></div></section></div></div>
+</main><footer>ARK POCKET · P1 / LOCAL SESSION / NO NETWORK</footer><script type="module">/*
+MIT License
+
+Copyright (c) 2020 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const arkZstd=(()=>{
+// Some numerical data is initialized as -1 even when it doesn't need initialization to help the JIT infer types
+// aliases for shorter compressed code (most minifers don't do this)
+var ab = ArrayBuffer, u8 = Uint8Array, u16 = Uint16Array, i16 = Int16Array, u32 = Uint32Array, i32 = Int32Array;
+var slc = function (v, s, e) {
+    if (u8.prototype.slice)
+        return u8.prototype.slice.call(v, s, e);
+    if (s == null || s < 0)
+        s = 0;
+    if (e == null || e > v.length)
+        e = v.length;
+    var n = new u8(e - s);
+    n.set(v.subarray(s, e));
+    return n;
+};
+var fill = function (v, n, s, e) {
+    if (u8.prototype.fill)
+        return u8.prototype.fill.call(v, n, s, e);
+    if (s == null || s < 0)
+        s = 0;
+    if (e == null || e > v.length)
+        e = v.length;
+    for (; s < e; ++s)
+        v[s] = n;
+    return v;
+};
+var cpw = function (v, t, s, e) {
+    if (u8.prototype.copyWithin)
+        return u8.prototype.copyWithin.call(v, t, s, e);
+    if (s == null || s < 0)
+        s = 0;
+    if (e == null || e > v.length)
+        e = v.length;
+    while (s < e) {
+        v[t++] = v[s++];
+    }
+};
+/**
+ * Codes for errors generated within this library
+ */
+var ZstdErrorCode = {
+    InvalidData: 0,
+    WindowSizeTooLarge: 1,
+    InvalidBlockType: 2,
+    FSEAccuracyTooHigh: 3,
+    DistanceTooFarBack: 4,
+    UnexpectedEOF: 5
+};
+// error codes
+var ec = [
+    'invalid zstd data',
+    'window size too large (>2046MB)',
+    'invalid block type',
+    'FSE accuracy too high',
+    'match distance too far back',
+    'unexpected EOF'
+];
+var err = function (ind, msg, nt) {
+    var e = new Error(msg || ec[ind]);
+    e.code = ind;
+    if (Error.captureStackTrace)
+        Error.captureStackTrace(e, err);
+    if (!nt)
+        throw e;
+    return e;
+};
+var rb = function (d, b, n) {
+    var i = 0, o = 0;
+    for (; i < n; ++i)
+        o |= d[b++] << (i << 3);
+    return o;
+};
+var b4 = function (d, b) { return (d[b] | (d[b + 1] << 8) | (d[b + 2] << 16) | (d[b + 3] << 24)) >>> 0; };
+// read Zstandard frame header
+var rzfh = function (dat, w) {
+    var n3 = dat[0] | (dat[1] << 8) | (dat[2] << 16);
+    if (n3 == 0x2FB528 && dat[3] == 253) {
+        // Zstandard
+        var flg = dat[4];
+        //    single segment       checksum             dict flag     frame content flag
+        var ss = (flg >> 5) & 1, cc = (flg >> 2) & 1, df = flg & 3, fcf = flg >> 6;
+        if (flg & 8)
+            err(0);
+        // byte
+        var bt = 6 - ss;
+        // dict bytes
+        var db = df == 3 ? 4 : df;
+        // dictionary id
+        var di = rb(dat, bt, db);
+        bt += db;
+        // frame size bytes
+        var fsb = fcf ? (1 << fcf) : ss;
+        // frame source size
+        var fss = rb(dat, bt, fsb) + ((fcf == 1) && 256);
+        // window size
+        var ws = fss;
+        if (!ss) {
+            // window descriptor
+            var wb = 1 << (10 + (dat[5] >> 3));
+            ws = wb + (wb >> 3) * (dat[5] & 7);
+        }
+        if (ws > 2145386496)
+            err(1);
+        var buf = new u8((w == 1 ? (fss || ws) : w ? 0 : ws) + 12);
+        buf[0] = 1, buf[4] = 4, buf[8] = 8;
+        return {
+            b: bt + fsb,
+            y: 0,
+            l: 0,
+            d: di,
+            w: (w && w != 1) ? w : buf.subarray(12),
+            e: ws,
+            o: new i32(buf.buffer, 0, 3),
+            u: fss,
+            c: cc,
+            m: Math.min(131072, ws)
+        };
+    }
+    else if (((n3 >> 4) | (dat[3] << 20)) == 0x184D2A5) {
+        // skippable
+        return b4(dat, 4) + 8;
+    }
+    err(0);
+};
+// most significant bit for nonzero
+var msb = function (val) {
+    var bits = 0;
+    for (; (1 << bits) <= val; ++bits)
+        ;
+    return bits - 1;
+};
+// read finite state entropy
+var rfse = function (dat, bt, mal) {
+    // table pos
+    var tpos = (bt << 3) + 4;
+    // accuracy log
+    var al = (dat[bt] & 15) + 5;
+    if (al > mal)
+        err(3);
+    // size
+    var sz = 1 << al;
+    // probabilities symbols  repeat   index   high threshold
+    var probs = sz, sym = -1, re = -1, i = -1, ht = sz;
+    // optimization: single allocation is much faster
+    var buf = new ab(512 + (sz << 2));
+    var freq = new i16(buf, 0, 256);
+    // same view as freq
+    var dstate = new u16(buf, 0, 256);
+    var nstate = new u16(buf, 512, sz);
+    var bb1 = 512 + (sz << 1);
+    var syms = new u8(buf, bb1, sz);
+    var nbits = new u8(buf, bb1 + sz);
+    while (sym < 255 && probs > 0) {
+        var bits = msb(probs + 1);
+        var cbt = tpos >> 3;
+        // mask
+        var msk = (1 << (bits + 1)) - 1;
+        var val = ((dat[cbt] | (dat[cbt + 1] << 8) | (dat[cbt + 2] << 16)) >> (tpos & 7)) & msk;
+        // mask (1 fewer bit)
+        var msk1fb = (1 << bits) - 1;
+        // max small value
+        var msv = msk - probs - 1;
+        // small value
+        var sval = val & msk1fb;
+        if (sval < msv)
+            tpos += bits, val = sval;
+        else {
+            tpos += bits + 1;
+            if (val > msk1fb)
+                val -= msv;
+        }
+        freq[++sym] = --val;
+        if (val == -1) {
+            probs += val;
+            syms[--ht] = sym;
+        }
+        else
+            probs -= val;
+        if (!val) {
+            do {
+                // repeat byte
+                var rbt = tpos >> 3;
+                re = ((dat[rbt] | (dat[rbt + 1] << 8)) >> (tpos & 7)) & 3;
+                tpos += 2;
+                sym += re;
+            } while (re == 3);
+        }
+    }
+    if (sym > 255 || probs)
+        err(0);
+    var sympos = 0;
+    // sym step (coprime with sz - formula from zstd source)
+    var sstep = (sz >> 1) + (sz >> 3) + 3;
+    // sym mask
+    var smask = sz - 1;
+    for (var s = 0; s <= sym; ++s) {
+        var sf = freq[s];
+        if (sf < 1) {
+            dstate[s] = -sf;
+            continue;
+        }
+        // This is split into two loops in zstd to avoid branching, but as JS is higher-level that is unnecessary
+        for (i = 0; i < sf; ++i) {
+            syms[sympos] = s;
+            do {
+                sympos = (sympos + sstep) & smask;
+            } while (sympos >= ht);
+        }
+    }
+    // After spreading symbols, should be zero again
+    if (sympos)
+        err(0);
+    for (i = 0; i < sz; ++i) {
+        // next state
+        var ns = dstate[syms[i]]++;
+        // num bits
+        var nb = nbits[i] = al - msb(ns);
+        nstate[i] = (ns << nb) - sz;
+    }
+    return [(tpos + 7) >> 3, {
+            b: al,
+            s: syms,
+            n: nbits,
+            t: nstate
+        }];
+};
+// read huffman
+var rhu = function (dat, bt) {
+    //  index  weight count
+    var i = 0, wc = -1;
+    //    buffer             header byte
+    var buf = new u8(292), hb = dat[bt];
+    // huffman weights
+    var hw = buf.subarray(0, 256);
+    // rank count
+    var rc = buf.subarray(256, 268);
+    // rank index
+    var ri = new u16(buf.buffer, 268);
+    // NOTE: at this point bt is 1 less than expected
+    if (hb < 128) {
+        // end byte, fse decode table
+        var _a = rfse(dat, bt + 1, 6), ebt = _a[0], fdt = _a[1];
+        bt += hb;
+        var epos = ebt << 3;
+        // last byte
+        var lb = dat[bt];
+        if (!lb)
+            err(0);
+        //  state1   state2   state1 bits   state2 bits
+        var st1 = 0, st2 = 0, btr1 = fdt.b, btr2 = btr1;
+        // fse pos
+        // pre-increment to account for original deficit of 1
+        var fpos = (++bt << 3) - 8 + msb(lb);
+        for (;;) {
+            fpos -= btr1;
+            if (fpos < epos)
+                break;
+            var cbt = fpos >> 3;
+            st1 += ((dat[cbt] | (dat[cbt + 1] << 8)) >> (fpos & 7)) & ((1 << btr1) - 1);
+            hw[++wc] = fdt.s[st1];
+            fpos -= btr2;
+            if (fpos < epos)
+                break;
+            cbt = fpos >> 3;
+            st2 += ((dat[cbt] | (dat[cbt + 1] << 8)) >> (fpos & 7)) & ((1 << btr2) - 1);
+            hw[++wc] = fdt.s[st2];
+            btr1 = fdt.n[st1];
+            st1 = fdt.t[st1];
+            btr2 = fdt.n[st2];
+            st2 = fdt.t[st2];
+        }
+        if (++wc > 255)
+            err(0);
+    }
+    else {
+        wc = hb - 127;
+        for (; i < wc; i += 2) {
+            var byte = dat[++bt];
+            hw[i] = byte >> 4;
+            hw[i + 1] = byte & 15;
+        }
+        ++bt;
+    }
+    // weight exponential sum
+    var wes = 0;
+    for (i = 0; i < wc; ++i) {
+        var wt = hw[i];
+        // bits must be at most 11, same as weight
+        if (wt > 11)
+            err(0);
+        wes += wt && (1 << (wt - 1));
+    }
+    // max bits
+    var mb = msb(wes) + 1;
+    // table size
+    var ts = 1 << mb;
+    // remaining sum
+    var rem = ts - wes;
+    // must be power of 2
+    if (rem & (rem - 1))
+        err(0);
+    hw[wc++] = msb(rem) + 1;
+    for (i = 0; i < wc; ++i) {
+        var wt = hw[i];
+        ++rc[hw[i] = wt && (mb + 1 - wt)];
+    }
+    // huf buf
+    var hbuf = new u8(ts << 1);
+    //    symbols                      num bits
+    var syms = hbuf.subarray(0, ts), nb = hbuf.subarray(ts);
+    ri[mb] = 0;
+    for (i = mb; i > 0; --i) {
+        var pv = ri[i];
+        fill(nb, i, pv, ri[i - 1] = pv + rc[i] * (1 << (mb - i)));
+    }
+    if (ri[0] != ts)
+        err(0);
+    for (i = 0; i < wc; ++i) {
+        var bits = hw[i];
+        if (bits) {
+            var code = ri[bits];
+            fill(syms, i, code, ri[bits] = code + (1 << (mb - bits)));
+        }
+    }
+    return [bt, {
+            n: nb,
+            b: mb,
+            s: syms
+        }];
+};
+// Tables generated using this:
+// https://gist.github.com/101arrowz/a979452d4355992cbf8f257cbffc9edd
+// default literal length table
+var dllt = /*#__PURE__*/ rfse(/*#__PURE__*/ new u8([
+    81, 16, 99, 140, 49, 198, 24, 99, 12, 33, 196, 24, 99, 102, 102, 134, 70, 146, 4
+]), 0, 6)[1];
+// default match length table
+var dmlt = /*#__PURE__*/ rfse(/*#__PURE__*/ new u8([
+    33, 20, 196, 24, 99, 140, 33, 132, 16, 66, 8, 33, 132, 16, 66, 8, 33, 68, 68, 68, 68, 68, 68, 68, 68, 36, 9
+]), 0, 6)[1];
+// default offset code table
+var doct = /*#__PURE__ */ rfse(/*#__PURE__*/ new u8([
+    32, 132, 16, 66, 102, 70, 68, 68, 68, 68, 36, 73, 2
+]), 0, 5)[1];
+// bits to baseline
+var b2bl = function (b, s) {
+    var len = b.length, bl = new i32(len);
+    for (var i = 0; i < len; ++i) {
+        bl[i] = s;
+        s += 1 << b[i];
+    }
+    return bl;
+};
+// literal length bits
+var llb = /*#__PURE__ */ new u8(( /*#__PURE__ */new i32([
+    0, 0, 0, 0, 16843009, 50528770, 134678020, 202050057, 269422093
+])).buffer, 0, 36);
+// literal length baseline
+var llbl = /*#__PURE__ */ b2bl(llb, 0);
+// match length bits
+var mlb = /*#__PURE__ */ new u8(( /*#__PURE__ */new i32([
+    0, 0, 0, 0, 0, 0, 0, 0, 16843009, 50528770, 117769220, 185207048, 252579084, 16
+])).buffer, 0, 53);
+// match length baseline
+var mlbl = /*#__PURE__ */ b2bl(mlb, 3);
+// decode huffman stream
+var dhu = function (dat, out, hu) {
+    var len = dat.length, ss = out.length, lb = dat[len - 1], msk = (1 << hu.b) - 1, eb = -hu.b;
+    if (!lb)
+        err(0);
+    var st = 0, btr = hu.b, pos = (len << 3) - 8 + msb(lb) - btr, i = -1;
+    for (; pos > eb && i < ss;) {
+        var cbt = pos >> 3;
+        var val = (dat[cbt] | (dat[cbt + 1] << 8) | (dat[cbt + 2] << 16)) >> (pos & 7);
+        st = ((st << btr) | val) & msk;
+        out[++i] = hu.s[st];
+        pos -= (btr = hu.n[st]);
+    }
+    if (pos != eb || i + 1 != ss)
+        err(0);
+};
+// decode huffman stream 4x
+// TODO: use workers to parallelize
+var dhu4 = function (dat, out, hu) {
+    var bt = 6;
+    var ss = out.length, sz1 = (ss + 3) >> 2, sz2 = sz1 << 1, sz3 = sz1 + sz2;
+    dhu(dat.subarray(bt, bt += dat[0] | (dat[1] << 8)), out.subarray(0, sz1), hu);
+    dhu(dat.subarray(bt, bt += dat[2] | (dat[3] << 8)), out.subarray(sz1, sz2), hu);
+    dhu(dat.subarray(bt, bt += dat[4] | (dat[5] << 8)), out.subarray(sz2, sz3), hu);
+    dhu(dat.subarray(bt), out.subarray(sz3), hu);
+};
+// read Zstandard block
+var rzb = function (dat, st, out) {
+    var _a;
+    var bt = st.b;
+    //    byte 0        block type
+    var b0 = dat[bt], btype = (b0 >> 1) & 3;
+    st.l = b0 & 1;
+    var sz = (b0 >> 3) | (dat[bt + 1] << 5) | (dat[bt + 2] << 13);
+    // end byte for block
+    var ebt = (bt += 3) + sz;
+    if (btype == 1) {
+        if (bt >= dat.length)
+            return;
+        st.b = bt + 1;
+        if (out) {
+            fill(out, dat[bt], st.y, st.y += sz);
+            return out;
+        }
+        return fill(new u8(sz), dat[bt]);
+    }
+    if (ebt > dat.length)
+        return;
+    if (btype == 0) {
+        st.b = ebt;
+        if (out) {
+            out.set(dat.subarray(bt, ebt), st.y);
+            st.y += sz;
+            return out;
+        }
+        return slc(dat, bt, ebt);
+    }
+    if (btype == 2) {
+        //    byte 3        lit btype     size format
+        var b3 = dat[bt], lbt = b3 & 3, sf = (b3 >> 2) & 3;
+        // lit src size  lit cmp sz 4 streams
+        var lss = b3 >> 4, lcs = 0, s4 = 0;
+        if (lbt < 2) {
+            if (sf & 1)
+                lss |= (dat[++bt] << 4) | ((sf & 2) && (dat[++bt] << 12));
+            else
+                lss = b3 >> 3;
+        }
+        else {
+            s4 = sf;
+            if (sf < 2)
+                lss |= ((dat[++bt] & 63) << 4), lcs = (dat[bt] >> 6) | (dat[++bt] << 2);
+            else if (sf == 2)
+                lss |= (dat[++bt] << 4) | ((dat[++bt] & 3) << 12), lcs = (dat[bt] >> 2) | (dat[++bt] << 6);
+            else
+                lss |= (dat[++bt] << 4) | ((dat[++bt] & 63) << 12), lcs = (dat[bt] >> 6) | (dat[++bt] << 2) | (dat[++bt] << 10);
+        }
+        ++bt;
+        // add literals to end - can never overlap with backreferences because unused literals always appended
+        var buf = out ? out.subarray(st.y, st.y + st.m) : new u8(st.m);
+        // starting point for literals
+        var spl = buf.length - lss;
+        if (lbt == 0)
+            buf.set(dat.subarray(bt, bt += lss), spl);
+        else if (lbt == 1)
+            fill(buf, dat[bt++], spl);
+        else {
+            // huffman table
+            var hu = st.h;
+            if (lbt == 2) {
+                var hud = rhu(dat, bt);
+                // subtract description length
+                lcs += bt - (bt = hud[0]);
+                st.h = hu = hud[1];
+            }
+            else if (!hu)
+                err(0);
+            (s4 ? dhu4 : dhu)(dat.subarray(bt, bt += lcs), buf.subarray(spl), hu);
+        }
+        // num sequences
+        var ns = dat[bt++];
+        if (ns) {
+            if (ns == 255)
+                ns = (dat[bt++] | (dat[bt++] << 8)) + 0x7F00;
+            else if (ns > 127)
+                ns = ((ns - 128) << 8) | dat[bt++];
+            // symbol compression modes
+            var scm = dat[bt++];
+            if (scm & 3)
+                err(0);
+            var dts = [dmlt, doct, dllt];
+            for (var i = 2; i > -1; --i) {
+                var md = (scm >> ((i << 1) + 2)) & 3;
+                if (md == 1) {
+                    // rle buf
+                    var rbuf = new u8([0, 0, dat[bt++]]);
+                    dts[i] = {
+                        s: rbuf.subarray(2, 3),
+                        n: rbuf.subarray(0, 1),
+                        t: new u16(rbuf.buffer, 0, 1),
+                        b: 0
+                    };
+                }
+                else if (md == 2) {
+                    // accuracy log 8 for offsets, 9 for others
+                    _a = rfse(dat, bt, 9 - (i & 1)), bt = _a[0], dts[i] = _a[1];
+                }
+                else if (md == 3) {
+                    if (!st.t)
+                        err(0);
+                    dts[i] = st.t[i];
+                }
+            }
+            var _b = st.t = dts, mlt = _b[0], oct = _b[1], llt = _b[2];
+            var lb = dat[ebt - 1];
+            if (!lb)
+                err(0);
+            var spos = (ebt << 3) - 8 + msb(lb) - llt.b, cbt = spos >> 3, oubt = 0;
+            var lst = ((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << llt.b) - 1);
+            cbt = (spos -= oct.b) >> 3;
+            var ost = ((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << oct.b) - 1);
+            cbt = (spos -= mlt.b) >> 3;
+            var mst = ((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << mlt.b) - 1);
+            for (++ns; --ns;) {
+                var llc = llt.s[lst];
+                var lbtr = llt.n[lst];
+                var mlc = mlt.s[mst];
+                var mbtr = mlt.n[mst];
+                var ofc = oct.s[ost];
+                var obtr = oct.n[ost];
+                cbt = (spos -= ofc) >> 3;
+                var ofp = 1 << ofc;
+                var off = ofp + (((dat[cbt] | (dat[cbt + 1] << 8) | (dat[cbt + 2] << 16) | (dat[cbt + 3] << 24)) >>> (spos & 7)) & (ofp - 1));
+                cbt = (spos -= mlb[mlc]) >> 3;
+                var ml = mlbl[mlc] + (((dat[cbt] | (dat[cbt + 1] << 8) | (dat[cbt + 2] << 16)) >> (spos & 7)) & ((1 << mlb[mlc]) - 1));
+                cbt = (spos -= llb[llc]) >> 3;
+                var ll = llbl[llc] + (((dat[cbt] | (dat[cbt + 1] << 8) | (dat[cbt + 2] << 16)) >> (spos & 7)) & ((1 << llb[llc]) - 1));
+                cbt = (spos -= lbtr) >> 3;
+                lst = llt.t[lst] + (((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << lbtr) - 1));
+                cbt = (spos -= mbtr) >> 3;
+                mst = mlt.t[mst] + (((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << mbtr) - 1));
+                cbt = (spos -= obtr) >> 3;
+                ost = oct.t[ost] + (((dat[cbt] | (dat[cbt + 1] << 8)) >> (spos & 7)) & ((1 << obtr) - 1));
+                if (off > 3) {
+                    st.o[2] = st.o[1];
+                    st.o[1] = st.o[0];
+                    st.o[0] = off -= 3;
+                }
+                else {
+                    var idx = off - (ll != 0);
+                    if (idx) {
+                        off = idx == 3 ? st.o[0] - 1 : st.o[idx];
+                        if (idx > 1)
+                            st.o[2] = st.o[1];
+                        st.o[1] = st.o[0];
+                        st.o[0] = off;
+                    }
+                    else
+                        off = st.o[0];
+                }
+                for (var i = 0; i < ll; ++i) {
+                    buf[oubt + i] = buf[spl + i];
+                }
+                oubt += ll, spl += ll;
+                var stin = oubt - off;
+                if (stin < 0) {
+                    var len = -stin;
+                    var bs = st.e + stin;
+                    if (len > ml)
+                        len = ml;
+                    for (var i = 0; i < len; ++i) {
+                        buf[oubt + i] = st.w[bs + i];
+                    }
+                    oubt += len, ml -= len, stin = 0;
+                }
+                for (var i = 0; i < ml; ++i) {
+                    buf[oubt + i] = buf[stin + i];
+                }
+                oubt += ml;
+            }
+            if (oubt != spl) {
+                while (spl < buf.length) {
+                    buf[oubt++] = buf[spl++];
+                }
+            }
+            else
+                oubt = buf.length;
+            if (out)
+                st.y += oubt;
+            else
+                buf = slc(buf, 0, oubt);
+        }
+        else if (out) {
+            st.y += lss;
+            if (spl) {
+                for (var i = 0; i < lss; ++i) {
+                    buf[i] = buf[spl + i];
+                }
+            }
+        }
+        else if (spl)
+            buf = slc(buf, spl);
+        st.b = ebt;
+        return buf;
+    }
+    err(2);
+};
+// concat
+var cct = function (bufs, ol) {
+    if (bufs.length == 1)
+        return bufs[0];
+    var buf = new u8(ol);
+    for (var i = 0, b = 0; i < bufs.length; ++i) {
+        var chk = bufs[i];
+        buf.set(chk, b);
+        b += chk.length;
+    }
+    return buf;
+};
+/**
+ * Decompresses Zstandard data
+ * @param dat The input data
+ * @param buf The output buffer. If unspecified, the function will allocate
+ *            exactly enough memory to fit the decompressed data. If your
+ *            data has multiple frames and you know the output size, specifying
+ *            it will yield better performance.
+ * @returns The decompressed data
+ */
+function decompress(dat, buf) {
+    var bufs = [], nb = +!buf;
+    var bt = 0, ol = 0;
+    for (; dat.length;) {
+        var st = rzfh(dat, nb || buf);
+        if (typeof st == 'object') {
+            if (nb) {
+                buf = null;
+                if (st.w.length == st.u) {
+                    bufs.push(buf = st.w);
+                    ol += st.u;
+                }
+            }
+            else {
+                bufs.push(buf);
+                st.e = 0;
+            }
+            for (; !st.l;) {
+                var blk = rzb(dat, st, buf);
+                if (!blk)
+                    err(5);
+                if (buf)
+                    st.e = st.y;
+                else {
+                    bufs.push(blk);
+                    ol += blk.length;
+                    cpw(st.w, 0, blk.length);
+                    st.w.set(blk, st.w.length - blk.length);
+                }
+            }
+            bt = st.b + (st.c * 4);
+        }
+        else
+            bt = st;
+        dat = dat.subarray(bt);
+    }
+    return cct(bufs, ol);
+}
+/**
+ * Decompressor for Zstandard streamed data
+ */
+var Decompress = /*#__PURE__*/ (function () {
+    /**
+     * Creates a Zstandard decompressor
+     * @param ondata The handler for stream data
+     */
+    function Decompress(ondata) {
+        this.ondata = ondata;
+        this.c = [];
+        this.l = 0;
+        this.z = 0;
+    }
+    /**
+     * Pushes data to be decompressed
+     * @param chunk The chunk of data to push
+     * @param final Whether or not this is the last chunk in the stream
+     */
+    Decompress.prototype.push = function (chunk, final) {
+        if (typeof this.s == 'number') {
+            var sub = Math.min(chunk.length, this.s);
+            chunk = chunk.subarray(sub);
+            this.s -= sub;
+        }
+        var sl = chunk.length;
+        var ncs = sl + this.l;
+        if (!this.s) {
+            if (final) {
+                if (!ncs) {
+                    this.ondata(new u8(0), true);
+                    return;
+                }
+                // min for frame + one block
+                if (ncs < 5)
+                    err(5);
+            }
+            else if (ncs < 18) {
+                this.c.push(chunk);
+                this.l = ncs;
+                return;
+            }
+            if (this.l) {
+                this.c.push(chunk);
+                chunk = cct(this.c, ncs);
+                this.c = [];
+                this.l = 0;
+            }
+            if (typeof (this.s = rzfh(chunk)) == 'number')
+                return this.push(chunk, final);
+        }
+        if (typeof this.s != 'number') {
+            if (ncs < (this.z || 3)) {
+                if (final)
+                    err(5);
+                this.c.push(chunk);
+                this.l = ncs;
+                return;
+            }
+            if (this.l) {
+                this.c.push(chunk);
+                chunk = cct(this.c, ncs);
+                this.c = [];
+                this.l = 0;
+            }
+            if (!this.z && ncs < (this.z = (chunk[this.s.b] & 2) ? 4 : 3 + ((chunk[this.s.b] >> 3) | (chunk[this.s.b + 1] << 5) | (chunk[this.s.b + 2] << 13)))) {
+                if (final)
+                    err(5);
+                this.c.push(chunk);
+                this.l = ncs;
+                return;
+            }
+            else
+                this.z = 0;
+            for (;;) {
+                var blk = rzb(chunk, this.s);
+                if (!blk) {
+                    if (final)
+                        err(5);
+                    var adc = chunk.subarray(this.s.b);
+                    this.s.b = 0;
+                    this.c.push(adc), this.l += adc.length;
+                    return;
+                }
+                else {
+                    this.ondata(blk, false);
+                    cpw(this.s.w, 0, blk.length);
+                    this.s.w.set(blk, this.s.w.length - blk.length);
+                }
+                if (this.s.l) {
+                    var rest = chunk.subarray(this.s.b);
+                    this.s = this.s.c * 4;
+                    this.push(rest, final);
+                    return;
+                }
+            }
+        }
+        else if (final)
+            err(5);
+    };
+    return Decompress;
+}());
+
+
+return {Decompress};})();
+const ArkZstdDecompress=arkZstd.Decompress;
+// Restricted single-frame Zstd profile per RFC 8878; independent SHA-256 of
+// the exact original model is always checked by the capsule reader.
+const ZMAX=8*1024*1024;
+function zfail(t){throw Error('Zstd profile: '+t)}
+export function inspectZstdFrame(b,expected){
+ if(!(b instanceof Uint8Array)||!Number.isSafeInteger(expected)||expected<20||expected>ZMAX||b.length<9||b.length>ZMAX)zfail('invalid sizes');
+ const v=new DataView(b.buffer,b.byteOffset,b.byteLength);if(v.getUint32(0,true)!==0xfd2fb528)zfail('not a regular frame');
+ const d=b[4],single=Boolean(d&32),flag=d>>6;let i=5,window=0;
+ // fzstd does not independently verify optional XXH64 checksum: do not accept it silently.
+ if(d&31)zfail('dictionary, checksum or reserved bits not supported; use raw export');
+ if(!single){if(i>=b.length)zfail('missing window');const w=b[i++],base=2**(10+(w>>3));window=base+base/8*(w&7)}
+ const len=flag===0?(single?1:0):flag===1?2:flag===2?4:8;
+ if(i+len>b.length)zfail('truncated content size');
+ let size=null;if(len){let n=0n;for(let j=0;j<len;j++)n|=BigInt(b[i+j])<<BigInt(8*j);if(len===2)n+=256n;if(n!==BigInt(expected))zfail('content size mismatch');size=Number(n);i+=len}
+ if(single)window=size;
+ if(!Number.isSafeInteger(window)||window<=0||window>ZMAX)zfail('window exceeds 8 MiB');
+ const maxBlock=Math.min(window,128*1024);let blocks=0,known=0,last=false;
+ while(!last){
+  if(i+3>b.length||++blocks>1024)zfail('truncated or excessive blocks');
+  const h=b[i]|(b[i+1]<<8)|(b[i+2]<<16);i+=3;last=Boolean(h&1);const type=(h>>1)&3,n=h>>>3;
+  if(type===3||n>maxBlock)zfail('invalid block type or block size');const stored=type===1?1:n;
+  if(i+stored>b.length)zfail('truncated block');i+=stored;
+  if(type===0||type===1){known+=n;if(known>expected)zfail('raw/RLE output exceeds declared size')}
+ }
+ if(i!==b.length)zfail('trailing or concatenated frames refused');
+ return {window,blocks,contentSize:size};
+}
+export function decodeZstdBounded(b,expected){
+ inspectZstdFrame(b,expected);
+ const out=new Uint8Array(expected);let n=0,done=false;
+ const stream=new ArkZstdDecompress((chunk,last)=>{
+  if(chunk.length>128*1024||n+chunk.length>expected)zfail('decoded size exceeds declared size');
+  out.set(chunk,n);n+=chunk.length;if(last)done=true;
+ });
+ stream.push(b,true);
+ if(!done||n!==expected)zfail('decoded size mismatch');
+ return out;
+}
+
+// ARK Pocket P1 independent offline reader, raw and bounded Zstd profile.
+export const LIMITS=Object.freeze({capsule:9*1024*1024,model:8*1024*1024,manifest:512*1024,signature:8192,triangles:25000});
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+const fail=m=>{throw new Error(m)};
+const obj=(x,n)=>{if(!x||typeof x!=='object'||Array.isArray(x))fail('Invalid '+n);return x};
+const exact=(x,keys,n)=>{obj(x,n);if(Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fail('Unsupported '+n+' schema');return x};
+const int=(x,min,max,n)=>{if(!Number.isSafeInteger(x)||x<min||x>max)fail('Invalid '+n);return x};
+const txt=(x,max,n,min=1)=>{if(typeof x!=='string'||enc.encode(x).length>max||x.trim().length<min)fail('Invalid '+n);return x};
+const digest=(x,n)=>{if(typeof x!=='string'||!/^[a-f0-9]{64}$/.test(x))fail('Invalid '+n+' digest');return x};
+const compareBytes=(a,b)=>{a=enc.encode(a);b=enc.encode(b);for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length};
+export function canonical(v,depth=0){if(depth>64)fail('Manifest hierarchy exceeds limit');if(v===null||typeof v==='boolean'||typeof v==='string')return JSON.stringify(v);if(typeof v==='number'){if(!Number.isSafeInteger(v))fail('Unsafe integer metadata');return JSON.stringify(v)}if(Array.isArray(v))return '['+v.map(x=>canonical(x,depth+1)).join(',')+']';obj(v,'JSON object');return '{'+Object.keys(v).sort(compareBytes).map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1)).join(',')+'}'}
+export async function sha(bytes){if(!globalThis.crypto?.subtle)fail('WebCrypto unavailable; cannot verify');const a=typeof bytes==='string'?enc.encode(bytes):bytes;return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')}
+const ascii=(b,start,n)=>String.fromCharCode(...b.subarray(start,start+n));
+function view(b){return new DataView(b.buffer,b.byteOffset,b.byteLength)}
+async function validateObject(e){exact(e,['schema','payload','sha256'],'object envelope');if(e.schema!=='ARK-OBJECT-1'||digest(e.sha256,'object')!==await sha(canonical(e.payload)))fail('Object digest mismatch');const p=exact(e.payload,['record','source','private_included','source_status_at_export'],'object payload');if(p.private_included!==false)fail('Pocket P1 refuses private-enabled capsules');txt(p.source_status_at_export,128,'source status');
+ const r=obj(p.record,'passport');for(const[k,max]of Object.entries({id:128,title:640,model:320,revision:160,serial:320,location:640,source_id:128,source_hash:128,source_version:160,type:128}))txt(r[k],max,k);if(r.type!=='Не подтверждён')fail('Unsupported passport trust state');if(r.serial!=='unknown'||r.location!=='unknown'||r.notes!=='')fail('Private flag mismatch');
+ if(!Array.isArray(r.components)||r.components.length>250)fail('Invalid component list');const seen=new Set();for(const part of r.components){obj(part,'component');const code=txt(part.code,160,'code');if(seen.has(code))fail('Duplicate component');seen.add(code);txt(part.name,640,'component name');txt(part.revision,160,'component revision')}
+ if(p.source!==null){const d=obj(p.source,'source');for(const[k,max]of Object.entries({id:128,title:640,source:1200,version:160,text:80000,type:128}))txt(d[k],max,k);if(!['Учебный','Не подтверждён','Не подтверждён (пакет)','Отозван'].includes(d.type))fail('Unsupported source status');if(r.source_hash!==await sha(canonical([d.title,d.source,d.version,d.text])))fail('Source fingerprint mismatch')}
+ return p;
+}
+export async function decodeRawCapsule(input,expectedManifest=null){const bytes=input instanceof Uint8Array?input:new Uint8Array(input);int(bytes.length,12,LIMITS.capsule,'input size');if(ascii(bytes,0,8)!=='ARKCAPS1')fail('Invalid magic');const n=int(view(bytes).getUint32(8,true),1,LIMITS.manifest,'manifest length');if(12+n>bytes.length)fail('Truncated manifest');const json=dec.decode(bytes.subarray(12,12+n));const h=exact(JSON.parse(json),['schema','payload','sha256'],'manifest');if(canonical(h)!==json)fail('Non-canonical or duplicate manifest');if(h.schema!=='ARK-CAPSULE-1'||digest(h.sha256,'manifest')!==await sha(canonical(h.payload)))fail('Manifest digest mismatch');if(expectedManifest!==null&&digest(expectedManifest,'expected manifest')!==h.sha256)fail('Expected manifest digest mismatch');const p=exact(h.payload,['object','model'],'capsule payload'),o=await validateObject(p.object),m=exact(p.model,['name','sha256','raw_bytes','codec','payload_bytes'],'model');const name=txt(m.name,1024,'model name');if(!name.toLowerCase().endsWith('.glb')||/[\\/\p{Cc}]/u.test(name))fail('Invalid model filename');const size=int(m.raw_bytes,20,LIMITS.model,'original size'),packed=bytes.subarray(12+n);if(int(m.payload_bytes,1,LIMITS.model,'payload size')!==packed.length)fail('Payload size mismatch');if(!['raw','zstd'].includes(m.codec))fail('Unsupported codec');
+ const raw=m.codec==='raw'?new Uint8Array(packed):decodeZstdBounded(packed,size);if(raw.length!==size||digest(m.sha256,'model')!==await sha(raw))fail('Original model digest mismatch');const v=view(raw);if(ascii(raw,0,4)!=='glTF'||v.getUint32(4,true)!==2||v.getUint32(8,true)!==raw.length)fail('Invalid GLB header');const j=v.getUint32(12,true);if(!j||j>raw.length-20||ascii(raw,16,4)!=='JSON')fail('Invalid GLB chunk');const source=o.source===null?null:enc.encode(o.source.text);const receipt={schema:'ARK-CAPSULE-RECEIPT-1',capsule_manifest_sha256:h.sha256,object_sha256:p.object.sha256,model_sha256:m.sha256,model_bytes:raw.length,source_fingerprint:source===null?null:o.record.source_hash,embedded_source_text_sha256:source===null?null:await sha(source),integrity:'VERIFIED_BYTES_ONLY',content_trust:'UNVERIFIED_CONTENT',author_authentication:'NOT_ESTABLISHED_BY_HASH',physical_validation:'NOT_ESTABLISHED'};return {receipt,raw,source,header:h,fileSha256:await sha(bytes),fileBytes:bytes.length,passport:o.record,sourceDocument:o.source};
+}
+export async function verifyDetached(c,input,expected=null){if(!c?.receipt||c.receipt.integrity!=='VERIFIED_BYTES_ONLY')fail('Open verified capsule first');const bytes=input instanceof Uint8Array?input:new Uint8Array(input);int(bytes.length,1,LIMITS.signature,'signature size');const raw=dec.decode(bytes);const x=exact(JSON.parse(raw),['schema','kind','sha256','bytes','public_key','signature'],'signature');const compact=canonical(x);if(raw!==compact&&raw!==JSON.stringify(JSON.parse(compact),null,2))fail('Ambiguous signature JSON');if(x.schema!=='ARK-SIG-1'||x.kind!=='arkcapsule'||digest(x.sha256,'signed package')!==c.fileSha256||x.bytes!==c.fileBytes)fail('Signature does not match these exact capsule bytes');const fromHex=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16));const pk=fromHex(digest(x.public_key,'public key'));if(typeof x.signature!=='string'||!/^[a-f0-9]{128}$/.test(x.signature))fail('Invalid signature encoding');const fingerprint=await sha(pk);if(expected!==null&&digest(expected,'expected fingerprint')!==fingerprint)fail('Expected fingerprint mismatch');let key;try{key=await crypto.subtle.importKey('raw',pk,{name:'Ed25519'},false,['verify'])}catch{fail('This browser does not support local Ed25519 verification')};const msg=enc.encode([x.schema,x.kind,x.sha256,String(x.bytes),x.public_key,''].join('\n'));if(!await crypto.subtle.verify('Ed25519',key,fromHex(x.signature),msg))fail('Invalid Ed25519 signature');return {schema:'ARK-CAPSULE-SIGNATURE-RECEIPT-1',signature_valid:true,fingerprint,full_package_sha256:c.fileSha256,package_bytes:c.fileBytes,expected_fingerprint_match:expected===null?null:true,capsule_integrity:'VERIFIED_BYTES_ONLY',content_trust:'UNVERIFIED_CONTENT',sender_identity:'NOT_ESTABLISHED_BY_SIGNATURE_ALONE',physical_validation:'NOT_ESTABLISHED'}}
+// Static subset viewer. Parsing/reading is independent from model bytes integrity.
+export function parseStaticMesh(raw){const v=view(raw),jsonLength=v.getUint32(12,true),j=JSON.parse(dec.decode(raw.subarray(20,20+jsonLength)).trimEnd());obj(j,'GLB JSON');if(j.asset?.version!=='2.0'||j.extensionsRequired?.length||j.animations?.length||j.skins?.length||j.images?.length||j.textures?.length||j.cameras?.length)fail('Unsupported GLB features');if(!Array.isArray(j.buffers)||j.buffers.length!==1||j.buffers[0].uri!==undefined)fail('External or unsupported buffers');const offset=20+jsonLength;if(offset+8>raw.length||ascii(raw,offset+4,4)!=='BIN\0')fail('Missing embedded binary');const binLen=v.getUint32(offset,true),start=offset+8;if(start+binLen!==raw.length||int(j.buffers[0].byteLength,1,binLen,'buffer length')>binLen)fail('Invalid embedded binary');const nodes=j.nodes,meshes=j.meshes,scenes=j.scenes;if(!Array.isArray(nodes)||!Array.isArray(meshes)||!Array.isArray(scenes)||nodes.length>256||meshes.length>256)fail('Invalid scene');const scene=scenes[int(j.scene??0,0,scenes.length-1,'scene')];if(!Array.isArray(scene.nodes)||scene.nodes.length>256||new Set(scene.nodes).size!==scene.nodes.length)fail('Unsupported scene nodes');let all=[],groups=[],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ function accessor(idx,position){const a=j.accessors?.[int(idx,0,(j.accessors?.length??0)-1,'accessor')];if(!a||a.sparse||a.normalized)fail('Unsupported accessor');const b=j.bufferViews?.[int(a.bufferView,0,(j.bufferViews?.length??0)-1,'buffer view')];if(!b||b.buffer!==0||b.extensions)fail('Unsupported buffer view');const comp=a.componentType,unit=comp===5126||comp===5125?4:comp===5123?2:comp===5121?1:0;const dims=position?3:1;if(!unit||(position?(comp!==5126||a.type!=='VEC3'):(comp===5126||a.type!=='SCALAR')))fail('Unsupported accessor format');const count=int(a.count,1,75000,'accessor count'),base=int(b.byteOffset??0,0,binLen,'buffer offset'),length=int(b.byteLength,1,binLen,'view size'),inner=int(a.byteOffset??0,0,length,'accessor offset'),stride=int(b.byteStride??unit*dims,unit*dims,252,'stride');if(stride%unit||base+length>binLen||base+length>j.buffers[0].byteLength||inner+(count-1)*stride+unit*dims>length)fail('Accessor bounds mismatch');return {count,get(i){int(i,0,count-1,'vertex index');const o=start+base+inner+i*stride;const read=k=>comp===5126?v.getFloat32(o+k*unit,true):comp===5125?v.getUint32(o+k*unit,true):comp===5123?v.getUint16(o+k*unit,true):v.getUint8(o+k);return position?[read(0),read(1),read(2)]:read(0)}}}
+ for(const ni of scene.nodes){const node=nodes[int(ni,0,nodes.length-1,'node')];if(!node||node.children?.length||node.matrix||node.rotation||node.translation||node.scale||node.skin!==undefined||node.weights)fail('Pocket P1 supports flat untransformed static meshes only');const mesh=meshes[int(node.mesh,0,meshes.length-1,'mesh')];if(!Array.isArray(mesh.primitives)||mesh.primitives.length>64)fail('Unsupported mesh');const group=String(node.name??mesh.name??('Part '+ni)).slice(0,160),gi=groups.length;groups.push(group);
+  for(const p of mesh.primitives){if((p.mode??4)!==4||p.targets||p.extensions)fail('Only static triangles supported');const a=accessor(p.attributes?.POSITION,true),ix=p.indices===undefined?null:accessor(p.indices,false),count=ix?.count??a.count;if(count%3||all.length+count/3>LIMITS.triangles)fail('Triangle limit exceeded');const col=j.materials?.[p.material]?.pbrMetallicRoughness?.baseColorFactor;const color=Array.isArray(col)&&col.length>=3&&col.slice(0,3).every(x=>Number.isFinite(x)&&x>=0&&x<=1)?col.slice(0,3).map(x=>Math.round(x*255)):[100,190,180];
+   for(let i=0;i<count;i+=3){const pts=[i,i+1,i+2].map(k=>a.get(ix?ix.get(k):k));for(const q of pts){for(let d=0;d<3;d++){if(!Number.isFinite(q[d])||Math.abs(q[d])>1e8)fail('Invalid geometry coordinate');lo[d]=Math.min(lo[d],q[d]);hi[d]=Math.max(hi[d],q[d])}}all.push({pts,group:gi,color})}
+  }}if(!all.length)fail('Empty geometry');const center=lo.map((x,i)=>(x+hi[i])/2),extent=Math.max(...lo.map((x,i)=>hi[i]-x));if(!(extent>0))fail('Degenerate model');return {faces:all,groups,center,extent,lo,hi};
+}
+
+// ARK Pocket P1: portable bounded, exact-byte collection. No automatic trust.
+export const LIB_LIMITS=Object.freeze({entries:24,bytes:32*1024*1024,header:64*1024});
+const libEnc=new TextEncoder(),libDec=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+const LIB_MAGIC='ARKPOCK1';
+function libFail(m){throw Error(m)}
+function libKeys(o,k){if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==k.length||k.some(x=>!Object.hasOwn(o,x)))libFail('Unsupported library schema')}
+const libInt=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const libDigest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+export class PocketLibrary {
+ #entries=new Map();#total=0;
+ get count(){return this.#entries.size} get bytes(){return this.#total}
+ summaries(query=''){
+  const q=String(query).trim().toLowerCase().slice(0,160);
+  const a=[...this.#entries.values()];
+  return a.filter(e=>!q||[e.c.passport.title,e.c.passport.model,e.c.passport.revision,e.c.sourceDocument?.title,e.c.sourceDocument?.text,...e.c.passport.components.flatMap(p=>[p.code,p.name])].some(v=>typeof v==='string'&&v.toLowerCase().includes(q))).map(e=>{
+   const conflicting=a.some(other=>other!==e&&other.c.passport.id===e.c.passport.id&&other.c.passport.revision===e.c.passport.revision&&(other.c.receipt.object_sha256!==e.c.receipt.object_sha256||other.c.receipt.model_sha256!==e.c.receipt.model_sha256));
+   const alternate=a.some(other=>other!==e&&other.c.passport.id===e.c.passport.id&&other.c.passport.revision!==e.c.passport.revision);
+   return {id:e.c.fileSha256,title:e.c.passport.title,model:e.c.passport.model,revision:e.c.passport.revision,bytes:e.bytes.length,conflict:conflicting,otherRevision:alternate,trust:'UNVERIFIED_CONTENT'};
+  });
+ }
+ has(id){return this.#entries.has(id)}
+ remove(id){const e=this.#entries.get(id);if(!e)return false;this.#total-=e.bytes.length;return this.#entries.delete(id)}
+ clear(){this.#entries.clear();this.#total=0}
+ // Revalidate complete copy each time a selected record is opened.
+ async open(id){const e=this.#entries.get(id);if(!e)libFail('Missing local capsule');return decodeRawCapsule(e.bytes,e.c.receipt.capsule_manifest_sha256)}
+ async exactBytes(id){const e=this.#entries.get(id);if(!e)libFail('Missing local capsule');const bytes=new Uint8Array(e.bytes),c=await decodeRawCapsule(bytes,e.c.receipt.capsule_manifest_sha256);if(c.fileSha256!==id)libFail('Member digest mismatch');return bytes}
+ async add(input,expected=null){
+  const b=input instanceof Uint8Array?input:new Uint8Array(input);
+  if(!libInt(b.length,12,LIMITS.capsule))libFail('Invalid capsule size');
+  const bytes=new Uint8Array(b),c=await decodeRawCapsule(bytes,expected);
+  if(this.has(c.fileSha256))return {id:c.fileSha256,duplicate:true};
+  if(this.count>=LIB_LIMITS.entries||this.bytes+bytes.length>LIB_LIMITS.bytes)libFail('Pocket library capacity exceeded');
+  this.#entries.set(c.fileSha256,{bytes,c});this.#total+=bytes.length;return {id:c.fileSha256,duplicate:false};
+ }
+ async export(){
+  if(!this.count)libFail('Empty library');
+  const entries=[...this.#entries.values()].sort((a,b)=>a.c.fileSha256<b.c.fileSha256?-1:1);
+  const total=entries.reduce((n,e)=>n+e.bytes.length,0);const payload={entries:entries.map(e=>({sha256:e.c.fileSha256,manifest_sha256:e.c.receipt.capsule_manifest_sha256,bytes:e.bytes.length})),total_bytes:total};
+  const h={schema:'ARK-POCKET-LIBRARY-1',payload,sha256:await sha(canonical(payload))},header=libEnc.encode(canonical(h));
+  if(header.length>LIB_LIMITS.header)libFail('Library header exceeds limit');
+  const out=new Uint8Array(12+header.length+total);out.set(libEnc.encode(LIB_MAGIC));new DataView(out.buffer).setUint32(8,header.length,true);out.set(header,12);let o=12+header.length;for(const e of entries){out.set(e.bytes,o);o+=e.bytes.length}return out;
+ }
+ // Import into temporary instance; caller may explicitly replace only after full validation.
+ static async read(input,expected=null){
+  const incoming=input instanceof Uint8Array?input:new Uint8Array(input);
+  if(!libInt(incoming.length,13,12+LIB_LIMITS.header+LIB_LIMITS.bytes)||libDec.decode(incoming.subarray(0,8))!==LIB_MAGIC)libFail('Invalid library size or magic');
+  const b=new Uint8Array(incoming);
+  const n=new DataView(b.buffer,b.byteOffset,b.byteLength).getUint32(8,true);if(!libInt(n,1,LIB_LIMITS.header)||12+n>b.length)libFail('Invalid library header');
+  const string=libDec.decode(b.subarray(12,12+n)),h=JSON.parse(string);libKeys(h,['schema','payload','sha256']);libKeys(h.payload,['entries','total_bytes']);
+  if(canonical(h)!==string||h.schema!=='ARK-POCKET-LIBRARY-1'||!libDigest(h.sha256)||h.sha256!==await sha(canonical(h.payload)))libFail('Library manifest integrity mismatch');
+  if(expected!==null&&(!libDigest(expected)||expected!==h.sha256))libFail('Expected library manifest mismatch');
+  const p=h.payload;if(!Array.isArray(p.entries)||!libInt(p.entries.length,1,LIB_LIMITS.entries)||!libInt(p.total_bytes,12,LIB_LIMITS.bytes)||12+n+p.total_bytes!==b.length)libFail('Library size mismatch');
+  const lib=new PocketLibrary();let offset=12+n,last='';
+  for(const entry of p.entries){libKeys(entry,['sha256','manifest_sha256','bytes']);if(!libDigest(entry.sha256)||!libDigest(entry.manifest_sha256)||entry.sha256<=last||!libInt(entry.bytes,12,LIMITS.capsule)||offset+entry.bytes>b.length)libFail('Invalid or duplicate library entry');last=entry.sha256;
+   const bytes=b.subarray(offset,offset+entry.bytes);if(await sha(bytes)!==entry.sha256)libFail('Library member digest mismatch');
+   const result=await lib.add(bytes,entry.manifest_sha256);if(result.duplicate||result.id!==entry.sha256)libFail('Unexpected library entry');offset+=entry.bytes;
+  }
+  if(offset!==b.length||lib.bytes!==p.total_bytes)libFail('Trailing or missing bytes');
+  return {library:lib,manifest:h.sha256,fileSha256:await sha(b)};
+ }
+}
+
+/* CAL-001 / R1, own educational sample; nominal dimensions, not a certified gauge. */
+export const CAL_MODEL_SHA='81f80034502fde0efaebe53f1f6d3b8c7096f10cac65551090ef48bbd64e30a5';
+export const CAL_SOURCE_SHA='afcf8e1ac119ecf8dee0fe2def4f7a14b5d056358270231a65422268140946c7';
+export const CAL_PARTS=Object.freeze({'BASE':Object.freeze([60,40,5]),'STEP-A':Object.freeze([20,20,10]),'STEP-B':Object.freeze([20,20,20])});
+const calHex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+export function calEligible(c){const r=c?.receipt;return c?.passport?.model==='CAL-001'&&c.passport.revision==='R1'&&r?.integrity==='VERIFIED_BYTES_ONLY'&&r.model_sha256===CAL_MODEL_SHA&&r.embedded_source_text_sha256===CAL_SOURCE_SHA&&calHex(r.capsule_manifest_sha256)&&calHex(r.object_sha256)}
+export function calParseMm(text){const s=String(text).trim();if(!/^\d{1,4}(?:[.,]\d{1,3})?$/.test(s))throw Error('Use 0.001–2000 mm, up to three decimals');const n=Number(s.replace(',','.'));if(!Number.isFinite(n)||n<.001||n>2000)throw Error('Measurement outside 0.001–2000 mm');return Math.round(n*1000)}
+export function calCompare(part,inputs){if(!Object.hasOwn(CAL_PARTS,part)||!Array.isArray(inputs)||inputs.length!==3)throw Error('Select one known part and three measured dimensions');const actual=inputs.map(calParseMm),nominal=CAL_PARTS[part].map(v=>v*1000);return {part,nominal:nominal.map(v=>v/1000),actual:actual.map(v=>v/1000),deviation:actual.map((v,i)=>(v-nominal[i])/1000)}}
+export function calBuildObservation(c,part,inputs,instrument,now=new Date()){
+ if(!calEligible(c))throw Error('Exact CAL-001 R1 model and source required');if(!['ruler','caliper','other'].includes(instrument))throw Error('Select a measurement instrument');
+ const a=calCompare(part,inputs);const fmt=x=>Number(x).toFixed(3);
+ const note='CAL-001 R1 / '+a.part+' / '+instrument+'\nNominal W × D × H (mm): '+a.nominal.map(fmt).join(' × ')+'\nMeasured W × D × H (mm): '+a.actual.map(fmt).join(' × ')+'\nDeviation measured minus nominal (mm): '+a.deviation.map(x=>(x>0?'+':'')+fmt(x)).join(' / ')+'\nUser-reported unverified observation. No tolerance, accuracy, conformity, certified calibration or manufacturing approval.';
+ return {schema:'ARK-POCKET-NOTE-1',capsule_manifest_sha256:c.receipt.capsule_manifest_sha256,object_sha256:c.receipt.object_sha256,created_at:now.toISOString(),note,trust:'UNVERIFIED_OBSERVATION',archive_imported:false};
+}
+const $=s=>document.querySelector(s),state={capsule:null,mesh:null,epoch:0,yaw:-.55,pitch:.35,zoom:1,group:-1,lang:'ru',fileBytes:null,library:new PocketLibrary(),libEpoch:0,pendingLibrary:null,libBusy:false,libStatusKey:null,signatureReceipt:null,sigEpoch:0};
+const W={ru:{sub:'Автономный учебный атлас · без сервера',open:'Открыть капсулу',choose:'Файл ARK-CAPSULE-1 (raw/Zstd)',expected:'Ожидаемый SHA манифеста (необязательно)',verify:'Проверить и открыть',clear:'Очистить сеанс',raw:'Pocket P1 открывает raw и обычные Zstd-капсулы ARK без перепаковки. Неподдерживаемые варианты Zstd требуют явного raw-экспорта.',trust:'ТОЧНЫЕ БАЙТЫ / СОДЕРЖАНИЕ НЕ ПОДТВЕРЖДЕНО',standby:'Выберите файл. Никаких данных не отправляется.',passport:'Паспорт',source:'Источник',model:'3D-атлас',integrity:'Целостность',signature:'Отдельная подпись',fp:'Ожидаемый отпечаток ключа (необязательно)',sig:'Проверить подпись',search:'Поиск в тексте',notes:'Наблюдения (не подтверждённое знание)',saveNote:'Сохранить заметку',notePlace:'Ваше наблюдение…',receipt:'Квитанция',saveModel:'Исходный GLB',saveSource:'Исходный текст',all:'Все детали',left:'Влево',right:'Вправо',up:'Вверх',down:'Вниз',reset:'Сброс',matched:'Совпадений',noSource:'Вложенный источник отсутствует.',loading:'Проверка…',verified:'Капсула проверена; содержимое не подтверждено.',noMesh:'Модель сохранена, но этот вид геометрии не поддерживается.',sigOk:'Подпись точных байтов действительна. Личность автора не установлена.',sigPinned:'Подпись действительна, ожидаемый отпечаток совпал. Содержание не подтверждено.',error:'Отказ: ',size:'Размер',parts:'Детали',tris:'Треугольники',noteSaved:'Наблюдение сохранено отдельно; архив не изменён.',privacy:'Только локальная память сеанса. Личные поля запрещены; содержание всё равно может быть чувствительным. Не показывайте его посторонним.'},en:{sub:'Offline educational atlas · no server',open:'Open capsule',choose:'ARK-CAPSULE-1 file (raw/Zstd)',expected:'Expected manifest SHA (optional)',verify:'Verify and open',clear:'Clear session',raw:'Pocket P1 opens raw and standard ARK Zstd capsules without repacking. Unsupported Zstd variants require explicit raw export.',trust:'VERIFIED BYTES / UNVERIFIED CONTENT',standby:'Choose a file. Nothing is transmitted.',passport:'Passport',source:'Source',model:'3D atlas',integrity:'Integrity',signature:'Detached signature',fp:'Expected key fingerprint (optional)',sig:'Verify signature',search:'Search inside text',notes:'Observations (unverified knowledge)',saveNote:'Save note',notePlace:'Your observation…',receipt:'Receipt',saveModel:'Original GLB',saveSource:'Original text',all:'All components',left:'Left',right:'Right',up:'Up',down:'Down',reset:'Reset',matched:'Matches',noSource:'No embedded source.',loading:'Verifying…',verified:'Capsule verified; content remains unverified.',noMesh:'Original preserved; this geometry subset is not supported.',sigOk:'Exact-byte signature valid. Author identity not established.',sigPinned:'Signature valid, expected fingerprint matches. Content unverified.',error:'Refused: ',size:'Size',parts:'Parts',tris:'Triangles',noteSaved:'Observation saved separately; archive unchanged.',privacy:'Local session memory only. Private fields refused; content may still be sensitive. Review before sharing.'},sv:{sub:'Autonom utbildningsatlas · ingen server',open:'Öppna kapsel',choose:'ARK-CAPSULE-1-fil (raw/Zstd)',expected:'Förväntad manifest-SHA (valfritt)',verify:'Kontrollera och öppna',clear:'Rensa session',raw:'Pocket P1 öppnar raw och vanliga ARK Zstd-kapslar utan ompackning. Zstd-varianter som inte stöds kräver raw-export.',trust:'KONTROLLERADE BYTE / EJ VERIFIERAT INNEHÅLL',standby:'Välj en fil. Inget skickas.',passport:'Pass',source:'Källa',model:'3D-atlas',integrity:'Integritet',signature:'Separat signatur',fp:'Förväntat nyckelfingeravtryck (valfritt)',sig:'Verifiera signatur',search:'Sök i text',notes:'Observationer (ej verifierad kunskap)',saveNote:'Spara anteckning',notePlace:'Din observation…',receipt:'Rapport',saveModel:'Original GLB',saveSource:'Originaltext',all:'Alla delar',left:'Vänster',right:'Höger',up:'Upp',down:'Ned',reset:'Återställ',matched:'Träffar',noSource:'Ingen inbäddad källa.',loading:'Kontrollerar…',verified:'Kapseln kontrollerad; innehållet ej verifierat.',noMesh:'Original bevarat; geometrin stöds inte.',sigOk:'Signaturen giltig. Författaridentitet ej fastställd.',sigPinned:'Signaturen giltig; fingeravtrycket stämmer. Innehållet ej verifierat.',error:'Avvisad: ',size:'Storlek',parts:'Delar',tris:'Trianglar',noteSaved:'Observation sparad separat; arkivet oförändrat.',privacy:'Endast lokal sessionsdata. Privata fält avvisas; innehållet kan ändå vara känsligt.'}};
+
+Object.assign(W.ru,{"library": "Личная библиотека", "libraryPrivacy": "До 24 капсул, 32 МиБ. Сохраните коллекцию отдельным файлом: без автоматического изменения архива или подтверждения знаний. Подписи хранятся отдельно.", "librarySearch": "Искать по всем паспортам и источникам", "libraryAdd": "Добавить открытую капсулу", "librarySave": "Сохранить библиотеку", "libraryImport": "Открыть сохранённую библиотеку", "libraryFile": "Локальный файл .arkpocket", "libraryExpected": "Ожидаемый SHA манифеста (необязательно)", "libraryPreview": "Проверить библиотеку", "libraryReplace": "Заменить коллекцию проверенной", "libraryEmpty": "Коллекция пуста.", "libraryRemove": "Убрать", "libraryConflict": "КОНФЛИКТ РЕВИЗИИ", "libraryRevision": "Есть другая ревизия", "libraryAdded": "Капсула добавлена.", "libraryDuplicate": "Этот точный файл уже в коллекции.", "libraryReady": "Проверено содержимое; подтвердите замену текущей коллекции.", "libraryReplaced": "Коллекция заменена; знания не утверждены.", "librarySaved": "Сохранён файл коллекции."});
+Object.assign(W.en,{"library": "Personal library", "libraryPrivacy": "Up to 24 capsules, 32 MiB. Save the collection as a separate file. No archive changes or automatic knowledge approval. Signatures remain separate.", "librarySearch": "Search all passports and sources", "libraryAdd": "Add open capsule", "librarySave": "Save library", "libraryImport": "Open saved library", "libraryFile": "Local .arkpocket file", "libraryExpected": "Expected manifest SHA (optional)", "libraryPreview": "Verify library", "libraryReplace": "Replace collection with verified bytes", "libraryEmpty": "Collection is empty.", "libraryRemove": "Remove", "libraryConflict": "REVISION CONFLICT", "libraryRevision": "Another revision exists", "libraryAdded": "Capsule added.", "libraryDuplicate": "Exact file already in collection.", "libraryReady": "Bytes checked; confirm replacement of the current collection.", "libraryReplaced": "Collection replaced; knowledge not approved.", "librarySaved": "Collection file saved."});
+Object.assign(W.sv,{"library": "Personligt bibliotek", "libraryPrivacy": "Högst 24 kapslar, 32 MiB. Spara samlingen som en separat fil. Ingen automatisk arkivändring eller godkännande. Signaturer förblir separata.", "librarySearch": "Sök bland alla pass och källor", "libraryAdd": "Lägg till öppen kapsel", "librarySave": "Spara bibliotek", "libraryImport": "Öppna sparat bibliotek", "libraryFile": "Lokal .arkpocket-fil", "libraryExpected": "Förväntad manifest-SHA (valfritt)", "libraryPreview": "Kontrollera bibliotek", "libraryReplace": "Ersätt samlingen med kontrollerade byte", "libraryEmpty": "Samlingen är tom.", "libraryRemove": "Ta bort", "libraryConflict": "REVISIONSKONFLIKT", "libraryRevision": "Annan revision finns", "libraryAdded": "Kapseln har lagts till.", "libraryDuplicate": "Den exakta filen finns redan.", "libraryReady": "Byte kontrollerade; bekräfta att samlingen ersätts.", "libraryReplaced": "Samling ersatt; kunskap ej godkänd.", "librarySaved": "Samlingsfil sparad."});
+W.ru.saveCapsule='Точная капсула';W.en.saveCapsule='Exact capsule';W.sv.saveCapsule='Exakt kapsel';
+Object.assign(W.ru,{modelId:'Модель',revisionLabel:'Ревизия',zoomLabel:'Масштаб'});Object.assign(W.en,{modelId:'Model',revisionLabel:'Revision',zoomLabel:'Zoom'});Object.assign(W.sv,{modelId:'Modell',revisionLabel:'Revision',zoomLabel:'Zoom'});
+const w=()=>W[state.lang];const status=(s,err=false)=>{$('#status').textContent=s;$('#status').dataset.error=String(err)};
+function text(id,v){$(id).textContent=v??'—'}
+function resetView(){calReset();state.capsule=null;state.fileBytes=null;state.mesh=null;state.group=-1;state.yaw=-.55;state.pitch=.35;state.zoom=1;$('#zoom').value='1';$('#workspace').hidden=true;state.sigEpoch++;state.signatureReceipt=null;$('#sig-verify').disabled=false;$('#sig-status').textContent='';$('#search').value='';$('#note').value='';$('#source-view').replaceChildren();$('#part').replaceChildren();$('#canvas').getContext('2d').clearRect(0,0,$('#canvas').width,$('#canvas').height)}
+function clear(){state.epoch++;state.libEpoch++;state.library=new PocketLibrary();state.pendingLibrary=null;state.libBusy=false;$('#library-file').value='';$('#library-expected').value='';$('#library-search').value='';text('#library-preview-status','');libStatus('');resetView();renderLibrary();$('#open').disabled=false;$('#capsule').value='';$('#expected').value='';$('#signature').value='';$('#fingerprint').value='';status(w().standby)}
+function translate(){for(const el of document.querySelectorAll('[data-t]'))el.textContent=w()[el.dataset.t];for(const el of document.querySelectorAll('[data-placeholder]'))el.placeholder=w()[el.dataset.placeholder];document.documentElement.lang=state.lang;if(state.capsule){renderData();status(w().verified)}else status(w().standby);if(state.libStatusKey)text('#library-status',w()[state.libStatusKey]);if(state.pendingLibrary)text('#library-preview-status',w().libraryReady+' '+state.pendingLibrary.library.count+' · SHA-256 '+state.pendingLibrary.manifest);if(state.signatureReceipt)text('#sig-status',(state.signatureReceipt.pinned?w().sigPinned:w().sigOk)+' · '+state.signatureReceipt.fingerprint);renderLibrary()}
+function renderData(){const c=state.capsule;if(!c)return;$('#workspace').hidden=false;text('#title',c.passport.title);text('#model-name',c.passport.model);text('#revision',c.passport.revision);text('#size',c.fileBytes.toLocaleString(state.lang)+' B');text('#manifest',c.receipt.capsule_manifest_sha256);text('#model-sha',c.receipt.model_sha256);text('#source-sha',c.receipt.embedded_source_text_sha256);text('#file-sha',c.fileSha256);const parts=$('#parts');parts.replaceChildren();for(const p of c.passport.components){const li=document.createElement('li');li.textContent=p.code+' · '+p.name+' · '+p.revision;parts.append(li)}text('#source-title',c.sourceDocument?.title||w().noSource);text('#source-reference',c.sourceDocument?c.sourceDocument.source+' · '+c.sourceDocument.version:'');sourceSearch();$('#save-source').disabled=!c.source;const sel=$('#part');sel.replaceChildren();let all=new Option(w().all,'-1');sel.add(all);for(let i=0;i<(state.mesh?.groups.length??0);i++)sel.add(new Option(state.mesh.groups[i],String(i)));sel.value=String(state.group);text('#mesh-info',state.mesh?state.mesh.groups.length+' '+w().parts+' · '+state.mesh.faces.length+' '+w().tris:w().noMesh);$('#model-controls').hidden=!state.mesh;$('#canvas').hidden=!state.mesh;calUpdate();draw()}
+function sourceSearch(){const src=state.capsule?.sourceDocument?.text??'',q=$('#search').value.trim(),out=$('#source-view');out.replaceChildren();if(!q){out.textContent=src||w().noSource;text('#matches','');return}const lower=src.toLocaleLowerCase(),needle=q.toLocaleLowerCase();if(lower.length!==src.length||needle.length!==q.length){out.textContent=src;text('#matches','');return}let pos=0,n=0;while(n<1000){const next=lower.indexOf(needle,pos);if(next<0)break;out.append(document.createTextNode(src.slice(pos,next)));const mark=document.createElement('mark');mark.textContent=src.slice(next,next+needle.length);out.append(mark);pos=next+needle.length;n++}out.append(document.createTextNode(src.slice(pos)));text('#matches',w().matched+': '+n+(n===1000?'+':''))}
+async function openFile(){const f=$('#capsule').files[0];if(!f){status(w().error+'No file',true);return}const token=++state.epoch;resetView();$('#open').disabled=true;status(w().loading);try{if(!f.name.toLowerCase().endsWith('.arkcapsule')||f.size>LIMITS.capsule||f.size<12)throw Error('Invalid capsule file or size');const expect=$('#expected').value.trim().toLowerCase()||null;const bytes=new Uint8Array(await f.arrayBuffer()),result=await decodeRawCapsule(bytes,expect);if(token!==state.epoch)return;state.capsule=result;state.fileBytes=bytes;try{state.mesh=parseStaticMesh(result.raw)}catch{state.mesh=null}renderData();renderLibrary();status(w().verified)}catch(e){if(token===state.epoch){resetView();status(w().error+e.message,true)}}finally{if(token===state.epoch)$('#open').disabled=false}}
+async function signature(){const c=state.capsule,f=$('#signature').files[0],token=state.epoch,sigToken=++state.sigEpoch;if(!c||!f){text('#sig-status',w().error+'No signature');return}$('#sig-verify').disabled=true;try{if(!f.name.toLowerCase().endsWith('.arksig')||f.size>LIMITS.signature)throw Error('Invalid signature file');const expected=$('#fingerprint').value.trim().toLowerCase()||null;const r=await verifyDetached(c,await f.arrayBuffer(),expected);if(token!==state.epoch||sigToken!==state.sigEpoch)return;state.signatureReceipt={pinned:!!expected,fingerprint:r.fingerprint};text('#sig-status',(expected?w().sigPinned:w().sigOk)+' · '+r.fingerprint)}catch(e){if(token===state.epoch&&sigToken===state.sigEpoch){state.signatureReceipt=null;text('#sig-status',w().error+e.message)}}finally{if(sigToken===state.sigEpoch)$('#sig-verify').disabled=false}}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function saveNote(){const c=state.capsule,n=$('#note').value.trim();if(!c||!n||new TextEncoder().encode(n).length>4096){status(w().error+'Note must be 1..4096 UTF-8 bytes',true);return}const r={schema:'ARK-POCKET-NOTE-1',capsule_manifest_sha256:c.receipt.capsule_manifest_sha256,object_sha256:c.receipt.object_sha256,created_at:new Date().toISOString(),note:n,trust:'UNVERIFIED_OBSERVATION',archive_imported:false};download('ARK-Pocket-observation.json',JSON.stringify(r,null,2),'application/json');status(w().noteSaved)}
+function libStatus(s,err=false){state.libStatusKey=err?null:Object.keys(w()).find(k=>k.startsWith('library')&&w()[k]===s)||null;text('#library-status',s);$('#library-status').dataset.error=String(err)}
+function renderLibrary(){const l=state.library,list=$('#library-list');list.replaceChildren();text('#library-count',l.count+' / '+LIB_LIMITS.entries+' · '+l.bytes.toLocaleString(state.lang)+' B / 32 MiB');const items=l.summaries($('#library-search').value);if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent=w().libraryEmpty;list.append(p)}
+ for(const e of items){const row=document.createElement('div');row.className='librow';row.dataset.conflict=String(e.conflict);row.dataset.active=String(state.capsule?.fileSha256===e.id);
+ const open=document.createElement('button');open.textContent=e.title;const detail=document.createElement('small');detail.textContent=e.model+' · '+e.revision+' · '+e.bytes.toLocaleString(state.lang)+' B'+(e.conflict?' · '+w().libraryConflict:e.otherRevision?' · '+w().libraryRevision:'');open.append(detail);open.disabled=state.libBusy;open.onclick=()=>openMember(e.id);
+ const remove=document.createElement('button');remove.textContent=w().libraryRemove;remove.disabled=state.libBusy;remove.onclick=()=>{l.remove(e.id);state.pendingLibrary=null;text('#library-preview-status','');renderLibrary()};row.append(open,remove);list.append(row)}
+ $('#library-file').disabled=state.libBusy;$('#library-expected').disabled=state.libBusy;$('#library-add').disabled=state.libBusy||!state.capsule||!state.fileBytes||state.library.has(state.capsule.fileSha256);$('#library-save').disabled=state.libBusy||!l.count;$('#library-preview').disabled=state.libBusy;$('#library-replace').disabled=state.libBusy||!state.pendingLibrary;
+}
+async function libAction(fn){const token=++state.libEpoch;state.libBusy=true;renderLibrary();try{await fn(token)}catch(e){if(token===state.libEpoch)libStatus(w().error+e.message,true)}finally{if(token===state.libEpoch){state.libBusy=false;renderLibrary()}}}
+async function openMember(id){const l=state.library,t=++state.epoch;await libAction(async token=>{resetView();$('#open').disabled=false;$('#capsule').value='';$('#signature').value='';$('#fingerprint').value='';const bytes=await l.exactBytes(id),result=await decodeRawCapsule(bytes);if(token!==state.libEpoch||t!==state.epoch)return;state.capsule=result;state.fileBytes=bytes;try{state.mesh=parseStaticMesh(result.raw)}catch{state.mesh=null}renderData();status(w().verified)})}
+$('#library-search').oninput=renderLibrary;
+$('#library-add').onclick=()=>{const l=state.library,bytes=state.fileBytes;if(!bytes)return;libAction(async token=>{const r=await l.add(bytes);if(token!==state.libEpoch)return;state.pendingLibrary=null;text('#library-preview-status','');libStatus(r.duplicate?w().libraryDuplicate:w().libraryAdded)})};
+$('#library-save').onclick=()=>{const l=state.library;libAction(async token=>{const file=await l.export();if(token!==state.libEpoch)return;download('ARK-Pocket-library.arkpocket',file,'application/octet-stream');libStatus(w().librarySaved)})};
+function invalidatePreview(){state.libEpoch++;state.libBusy=false;state.pendingLibrary=null;text('#library-preview-status','');renderLibrary()}
+$('#library-file').onchange=invalidatePreview;$('#library-expected').oninput=invalidatePreview;
+$('#library-preview').onclick=()=>{const f=$('#library-file').files[0],expected=$('#library-expected').value.trim().toLowerCase()||null;state.pendingLibrary=null;text('#library-preview-status','');libAction(async token=>{if(!f||!f.name.toLowerCase().endsWith('.arkpocket')||f.size>12+LIB_LIMITS.header+LIB_LIMITS.bytes)throw Error('Invalid library file');const result=await PocketLibrary.read(await f.arrayBuffer(),expected);if(token!==state.libEpoch)return;state.pendingLibrary=result;text('#library-preview-status',w().libraryReady+' '+result.library.count+' · SHA-256 '+result.manifest)})};
+$('#library-replace').onclick=()=>{if(!state.pendingLibrary||state.libBusy)return;state.epoch++;resetView();$('#open').disabled=false;$('#capsule').value='';$('#signature').value='';$('#fingerprint').value='';state.library=state.pendingLibrary.library;state.pendingLibrary=null;$('#library-file').value='';$('#library-expected').value='';text('#library-preview-status','');status(w().standby);libStatus(w().libraryReplaced);renderLibrary()};
+function draw(){const m=state.mesh,c=$('#canvas');if(!m||c.hidden)return;const rect=c.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2),width=Math.max(1,Math.min(1600,Math.round(rect.width*dpr))),height=Math.max(1,Math.min(1200,Math.round(rect.height*dpr)));if(c.width!==width||c.height!==height){c.width=width;c.height=height}const ctx=c.getContext('2d');ctx.clearRect(0,0,width,height);ctx.fillStyle='#061316';ctx.fillRect(0,0,width,height);const cy=Math.cos(state.yaw),sy=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch),scale=Math.min(width,height)*.78*state.zoom/m.extent;const project=q=>{const [x,y,z]=q.map((v,i)=>v-m.center[i]);const a=x*cy+z*sy,b=-x*sy+z*cy;return [a,y*cp-b*sp,y*sp+b*cp]};const faces=m.faces.map(f=>{const p=f.pts.map(project);return {p,depth:p.reduce((s,v)=>s+v[2],0)/3,color:f.color,group:f.group}}).sort((a,b)=>a.depth-b.depth);for(const f of faces){const p=f.p;const selected=state.group<0||state.group===f.group;const u=p[1].map((x,i)=>x-p[0][i]),v=p[2].map((x,i)=>x-p[0][i]);const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],light=.35+.55*Math.abs(n[2])/(Math.hypot(...n)||1);const color=selected?f.color:[48,71,74];ctx.fillStyle='rgb('+color.map(x=>Math.round(x*light)).join(',')+')';ctx.strokeStyle=selected?'rgba(130,220,203,.22)':'rgba(38,68,70,.15)';ctx.lineWidth=.6*dpr;ctx.beginPath();for(let i=0;i<3;i++){const x=width/2+p[i][0]*scale,y=height/2-p[i][1]*scale;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke()}}
+
+const calW={ru:{title:'Измерения CAL-001',desc:'Введите только фактически измеренные размеры, мм. Номинал — не допуск; результат не подтверждает точность или пригодность детали.',part:'Деталь',instrument:'Инструмент',ruler:'Линейка',caliper:'Штангенциркуль',other:'Другой',width:'Ширина (мм)',depth:'Глубина (мм)',height:'Высота (мм)',empty:'Введите все три размера.',nominal:'Номинал',deviation:'Отклонение (измерено − номинал)',save:'Сохранить неподтверждённое наблюдение',invalid:'Введите размеры 0,001–2000 мм, до 3 знаков после запятой.'},en:{title:'CAL-001 measurements',desc:'Enter actual measurements only, in mm. Nominal values are not tolerances; this does not establish accuracy or suitability.',part:'Part',instrument:'Instrument',ruler:'Ruler',caliper:'Caliper',other:'Other',width:'Width (mm)',depth:'Depth (mm)',height:'Height (mm)',empty:'Enter all three dimensions.',nominal:'Nominal',deviation:'Deviation (measured − nominal)',save:'Save unverified observation',invalid:'Enter 0.001–2000 mm, up to 3 decimal places.'},sv:{title:'CAL-001 mått',desc:'Ange endast faktiska mått i mm. Nominella värden är inte toleranser; detta visar inte noggrannhet eller lämplighet.',part:'Del',instrument:'Instrument',ruler:'Linjal',caliper:'Skjutmått',other:'Annat',width:'Bredd (mm)',depth:'Djup (mm)',height:'Höjd (mm)',empty:'Ange alla tre mått.',nominal:'Nominellt',deviation:'Avvikelse (mätt − nominellt)',save:'Spara obekräftad observation',invalid:'Ange 0,001–2000 mm, högst tre decimaler.'}};
+function calLabels(){return calW[state.lang]||calW.en}
+function calFields(){return ['#cal-width','#cal-depth','#cal-height'].map(id=>$(id).value)}
+function calReset(){if(!$('#cal-panel'))return;for(const id of ['#cal-width','#cal-depth','#cal-height'])$(id).value='';$('#cal-part').value='BASE';$('#cal-instrument').value='ruler';$('#cal-output').textContent='';$('#cal-save').disabled=true;$('#cal-panel').hidden=true;}
+function calUpdate(){const panel=$('#cal-panel'),w=calLabels(),available=calEligible(state.capsule);panel.hidden=!available;if(!available){$('#cal-save').disabled=true;return}
+ for(const e of panel.querySelectorAll('[data-cal]'))e.textContent=w[e.dataset.cal];
+ const part=$('#cal-part').value,nom=CAL_PARTS[part];text('#cal-nominal',w.nominal+': '+nom.join(' × ')+' mm');const input=calFields();
+ if(input.some(v=>!v.trim())){text('#cal-output',w.empty);$('#cal-save').disabled=true;return}
+ try{const a=calCompare(part,input);text('#cal-output',w.deviation+': '+a.deviation.map(x=>(x>0?'+':'')+x.toFixed(3)).join(' / ')+' mm');$('#cal-save').disabled=false}catch{ text('#cal-output',w.invalid);$('#cal-save').disabled=true}
+}
+$('#cal-part').onchange=()=>{for(const id of ['#cal-width','#cal-depth','#cal-height'])$(id).value='';calUpdate()};for(const id of ['#cal-width','#cal-depth','#cal-height'])$(id).oninput=calUpdate;$('#cal-instrument').onchange=calUpdate;
+$('#cal-save').onclick=()=>{try{const r=calBuildObservation(state.capsule,$('#cal-part').value,calFields(),$('#cal-instrument').value);download('ARK-CAL-001-observation.json',JSON.stringify(r,null,2),'application/json');status(w().noteSaved)}catch(e){status(w().error+e.message,true)}};
+
+$('#open').onclick=openFile;$('#clear').onclick=clear;$('#capsule').onchange=()=>{state.epoch++;resetView();$('#open').disabled=false;$('#signature').value='';$('#fingerprint').value='';status(w().standby);renderLibrary()};$('#signature').onchange=()=>{state.sigEpoch++;state.signatureReceipt=null;$('#sig-verify').disabled=false;text('#sig-status','')};$('#fingerprint').oninput=()=>{state.sigEpoch++;state.signatureReceipt=null;$('#sig-verify').disabled=false;text('#sig-status','')};$('#sig-verify').onclick=signature;$('#search').oninput=sourceSearch;$('#save-note').onclick=saveNote;$('#save-capsule').onclick=async()=>{const c=state.capsule,token=state.epoch;if(!c)return;try{const bytes=state.fileBytes?new Uint8Array(state.fileBytes):await state.library.exactBytes(c.fileSha256);if(token!==state.epoch)return;if(await sha(bytes)!==c.fileSha256)throw Error('Capsule digest mismatch');if(token===state.epoch)download('ARK-capsule-'+c.fileSha256.slice(0,12)+'.arkcapsule',bytes,'application/octet-stream')}catch(e){if(token===state.epoch)status(w().error+e.message,true)}};$('#receipt').onclick=()=>state.capsule&&download('ARK-Pocket-receipt.json',JSON.stringify(state.capsule.receipt,null,2),'application/json');$('#save-model').onclick=()=>state.capsule&&download('ARK-original.glb',state.capsule.raw,'model/gltf-binary');$('#save-source').onclick=()=>state.capsule?.source&&download('ARK-embedded.txt',state.capsule.source,'text/plain;charset=utf-8');$('#lang').onchange=e=>{state.lang=e.target.value;translate()};$('#part').onchange=e=>{state.group=Number(e.target.value);draw()};for(const b of document.querySelectorAll('[data-orbit]'))b.onclick=()=>{const v=b.dataset.orbit;if(v==='left')state.yaw-=.15;if(v==='right')state.yaw+=.15;if(v==='up')state.pitch=Math.min(1.25,state.pitch+.15);if(v==='down')state.pitch=Math.max(-1.25,state.pitch-.15);if(v==='reset'){state.yaw=-.55;state.pitch=.35;state.zoom=1;$('#zoom').value='1'}draw()};$('#zoom').oninput=e=>{state.zoom=Number(e.target.value);draw()};let pointer=null;const canvas=$('#canvas');canvas.addEventListener('pointerdown',e=>{if(pointer)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!pointer||pointer.id!==e.pointerId)return;state.yaw+=(e.clientX-pointer.x)*.008;state.pitch=Math.max(-1.25,Math.min(1.25,state.pitch+(e.clientY-pointer.y)*.008));pointer.x=e.clientX;pointer.y=e.clientY;draw()});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>pointer=null);new ResizeObserver(draw).observe(canvas);translate();
+</script></body></html>

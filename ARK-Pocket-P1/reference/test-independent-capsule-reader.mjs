@@ -1,0 +1,33 @@
+'use strict';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {decodeCapsule,canonical} from './arkcapsule-independent.mjs';
+const golden=process.argv[2],base=process.argv[3];if(!golden||!base)throw Error('Usage: node test-independent-capsule-reader.mjs GOLDEN_CAPSULE REPORT_PARENT');
+const report=fs.mkdtempSync(path.join(path.resolve(base),'ark-independent-'));const cli=fileURLToPath(new URL('./arkcapsule-independent.mjs',import.meta.url));
+const sha=b=>createHash('sha256').update(b).digest('hex');const modelHash='9966b234cb846f7a06bca7516ea3f012dca5e8edc650c7126f36094c401dbedf',sourceHash='b6fc369c7ba3abf824d0fdbb85c0bf304bc1839f469afa45a9c5280516ca5efc',manifestHash='ada522110e5fdda7786696d4b74af5a858c4870cee6df61e663f375a4a0f9451';
+const checks=[];function run(args,success,name){const r=spawnSync(process.execPath,[cli,...args],{encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:256*1024});assert.equal(r.error,undefined);assert.equal(r.status===0,success,name);checks.push(name);return success?JSON.parse(r.stdout):r.stderr}
+assert.equal(sha(fs.readFileSync(golden)),'29ba83472b710e29d53d6a4605750d40c299b34ac8ddbEA7589b1e1f4955deeb'.toLowerCase());
+const r=run(['inspect',golden],true,'Golden Zstd capsule independently verified');assert.equal(r.capsule_manifest_sha256,manifestHash);assert.equal(r.model_sha256,modelHash);assert.equal(r.embedded_source_text_sha256,sourceHash);assert.equal(r.content_trust,'UNVERIFIED_CONTENT');
+const model=path.join(report,'restored.glb'),source=path.join(report,'source.txt'),receipt=path.join(report,'receipt.json');
+run(['extract',golden,manifestHash,'model',model],true,'Exact original model extraction');assert.equal(sha(fs.readFileSync(model)),modelHash);
+run(['extract',golden,manifestHash,'source',source],true,'Exact embedded text extraction');assert.equal(sha(fs.readFileSync(source)),sourceHash);
+run(['extract',golden,manifestHash,'receipt',receipt],true,'Independent integrity receipt');assert.deepEqual(JSON.parse(fs.readFileSync(receipt)),r);
+run(['extract',golden,'0'.repeat(64),'model',path.join(report,'must-not-exist.glb')],false,'Wrong expected digest refused');assert(!fs.existsSync(path.join(report,'must-not-exist.glb')));
+run(['extract',golden,manifestHash,'model',model],false,'Existing file refused');assert.equal(sha(fs.readFileSync(model)),modelHash);
+const c=decodeCapsule(golden),original=fs.readFileSync(golden),n=original.readUInt32LE(8),packed=original.subarray(12+n);
+function fixture(name,mutate,data=packed){const h=structuredClone(c.header);mutate(h);h.payload.object.sha256=sha(canonical(h.payload.object.payload));h.sha256=sha(canonical(h.payload));const j=Buffer.from(canonical(h),'utf8'),b=Buffer.alloc(12);b.write('ARKCAPS1');b.writeUInt32LE(j.length,8);const target=path.join(report,name);fs.writeFileSync(target,Buffer.concat([b,j,data]),{flag:'wx'});return target}
+const raw=fixture('raw.arkcapsule',h=>{h.payload.model.codec='raw';h.payload.model.payload_bytes=c.raw.length},c.raw);const rr=run(['inspect',raw],true,'Raw codec reference fixture verified');assert.equal(rr.model_sha256,modelHash);
+const corrupt=Buffer.from(original);corrupt[corrupt.length-1]^=1;const cp=path.join(report,'corrupt.arkcapsule');fs.writeFileSync(cp,corrupt,{flag:'wx'});run(['inspect',cp],false,'Corrupt compressed payload refused');
+run(['inspect',fixture('bad-source.arkcapsule',h=>{h.payload.object.payload.source.text+=' changed'})],false,'Source fingerprint mismatch refused');
+run(['inspect',fixture('bad-private.arkcapsule',h=>{h.payload.object.payload.record.serial='marker'})],false,'Private flag mismatch refused');
+run(['inspect',fixture('bad-size.arkcapsule',h=>{h.payload.model.raw_bytes=20})],false,'Decompression output bound refused');
+run(['inspect',fixture('bad-codec.arkcapsule',h=>{h.payload.model.codec='unsupported'})],false,'Unsupported codec refused');
+const rawOut=path.join(report,'raw-restored.glb');run(['extract',raw,rr.capsule_manifest_sha256,'model',rawOut],true,'Raw codec exact extraction');assert.equal(sha(fs.readFileSync(rawOut)),modelHash);
+const badMagic=path.join(report,'bad-magic.arkcapsule');const wrongMagic=Buffer.from(original);wrongMagic[0]=0;fs.writeFileSync(badMagic,wrongMagic,{flag:'wx'});run(['inspect',badMagic],false,'Invalid magic refused');
+const truncated=path.join(report,'truncated.arkcapsule');fs.writeFileSync(truncated,original.subarray(0,20),{flag:'wx'});run(['inspect',truncated],false,'Truncated manifest refused');
+const result={status:'PASS',runtime:process.version,platform:process.platform,checks,fixture_sha256:sha(original),manifest_sha256:manifestHash,model_sha256:modelHash,source_sha256:sourceHash,report_dir:report,scope:'independent Node reader on this host; no cross-physical-device or platform claim'};
+fs.writeFileSync(path.join(report,'report.json'),JSON.stringify(result,null,2),{flag:'wx'});console.log(JSON.stringify(result));

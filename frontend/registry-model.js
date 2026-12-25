@@ -1,0 +1,15 @@
+
+'use strict';
+let registryModels=[],registryModelChoice='';
+async function loadRegistryModels(){if(invoke)registryModels=await invoke('registry_model_links')}
+function registryModelPanel(r){const l=registryModels.find(x=>x.id===r.id),files=state.files.filter(f=>String(f.name).toLowerCase().endsWith('.glb'));
+return '<section class="panel registry-model-panel"><div class="eyebrow">ARK / LOCAL MODEL LINK</div><h3>Связанная 3D-модель</h3>'+(l?'<div class="review-hash"><span class="review-original">'+safe(l.name)+'</span><code>'+safe(l.sha256)+'</code><span class="review-original">'+safe(l.model)+' · '+safe(l.revision)+'</span></div><span class="tag '+(l.status!=='available'?'warn':'')+'">'+({available:'Модель найдена в архиве','stale-revision':'Ревизия паспорта изменилась','missing-model':'Модель отсутствует','missing-passport':'Паспорт отсутствует'}[l.status]||'Связь требует проверки')+'</span><div class="registry-link-controls"><button id="registry-model-open" class="primary" '+(l.status==='available'?'':'disabled')+'>Открыть связанную модель</button><button id="registry-model-unlink" class="secondary">Убрать связь</button></div>':'<p>Модель пока не привязана.</p>')+(files.length?'<label>Выбрать оригинал из локального архива<select id="registry-model-select" class="input"><option value="">Выбрать GLB</option>'+files.map(f=>'<option value="'+f.id+'">'+safe(f.name)+'</option>').join('')+'</select></label><button id="registry-model-link" class="secondary" disabled>'+(!l?'Связать модель с паспортом':'Заменить связь модели')+'</button>':'<button id="registry-model-library" class="secondary">Открыть библиотеку моделей</button>')+'<p class="note">Связь относится только к выбранной ревизии и этому оригиналу. Она не доказывает соответствие физическому объекту и не утверждает процедуры. Связь хранится локально; экспорт выбранного паспорта её не включает.</p></section>';
+}
+function bindRegistryModels(){if(state.page!=='registry'||registryEditing||!invoke)return;const r=state.registry.find(x=>x.id===registrySelected);if(!r)return;const l=registryModels.find(x=>x.id===r.id),select=$('#registry-model-select');
+const run=(id,f)=>{const b=$(id);if(b)b.onclick=async()=>{b.disabled=true;try{await f()}catch(e){if($('#registry-status'))$('#registry-status').textContent=String(e)}finally{if($(id)===b)b.disabled=false}}};
+if(select)select.onchange=()=>{$('#registry-model-link').disabled=!select.value};
+run('#registry-model-link',async()=>{const id=+$('#registry-model-select').value;if(!id)return;registryModels=await invoke('registry_link_model',{recordId:r.id,fileId:id,expectedModel:r.model,expectedRevision:r.revision});render()});
+run('#registry-model-unlink',async()=>{if(!l)return;registryModels=await invoke('registry_unlink_model',{recordId:r.id,expectedSha:l.sha256});render()});
+run('#registry-model-open',async()=>{const linked=await invoke('registry_open_model',{recordId:r.id});go('atlas');atlasMode='custom';render();await loadCustomModel(linked.file_id)});
+run('#registry-model-library',async()=>{go('atlas');atlasMode='custom';render()});
+}
