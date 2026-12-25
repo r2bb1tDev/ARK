@@ -22,3 +22,25 @@ Status: 0.5.1 preview, update module disabled; no production signing key or publ
 - https://github.com/r2bb1tDev/ARK/actions/runs/51822016791 (private acceptance evidence)
 
 This guide does not authorize creating credentials, exposing the repository, publishing assets, applying a production update or modifying the owner's live archive.
+
+## Local operator commands (do not enter a password in chat)
+Open a private interactive PowerShell window on the owner's computer. Create a new dedicated local folder, verify it is not synced, and run the pinned Tauri CLI:
+```powershell
+$dir = Join-Path $env:LOCALAPPDATA 'ARK-Release-Key'
+if (Test-Path -LiteralPath $dir) { throw 'Existing key directory: do not overwrite or regenerate' }
+New-Item -ItemType Directory -Path $dir | Out-Null
+Remove-Item Env:CI -ErrorAction SilentlyContinue
+cargo tauri signer generate -w (Join-Path $dir 'ark-update.key')
+```
+Choose a nonempty strong passphrase privately at the interactive prompt and preserve the encrypted key and a recoverable encrypted backup. Never share the .key file or password. The .pub file is safe to copy. Fingerprint command (from the ARK source checkout):
+```powershell
+$env:ARK_OWNER_PUBLIC_KEY_PATH = Join-Path $env:LOCALAPPDATA 'ARK-Release-Key\ark-update.key.pub'
+node --input-type=module -e "import{publisherFingerprint}from './tools/prepare-release-feed.mjs';import{readFileSync}from 'node:fs';console.log(publisherFingerprint(readFileSync(process.env.ARK_OWNER_PUBLIC_KEY_PATH,'utf8')))"
+Remove-Item Env:ARK_OWNER_PUBLIC_KEY_PATH
+```
+Use the private verification workflow with enable_public_updates explicitly selected, publisher_public_key equal to the .pub file content, and publisher_fingerprint from the independent command. The workflow input contains public material only. Normal preview builds leave updates disabled; the release-channel receipt independently checks the compiled public-key fingerprint. No workflow can publish a release or sign a binary.
+After checking the exact verified compact installer SHA-256, the owner signs it privately with `cargo tauri signer sign -f <private-key-path> --app-version <version> <installer-path>` (interactive password prompt). For the final signed compact artifact, run:
+```text
+node tools/prepare-release-feed.mjs VERSION INSTALLER PUBLIC_KEY.pub SHA256 PUBLISHER_FINGERPRINT NEW_OUTPUT_DIR
+```
+The independent verifier creates latest.json, exact installer copy, .sig and SHA256.txt only after validating the exact original bytes, public key fingerprint, signature, signed version and fixed GitHub URL. No network or publication, and no existing output directory overwritten. Feed creation is not authorization to publish or proof that an actual update has been installed.

@@ -7,6 +7,19 @@ on:
         type: boolean
         required: false
         default: false
+      enable_public_updates:
+        description: Build with an independently verified OWNER PUBLIC key (no private key)
+        type: boolean
+        required: false
+        default: false
+      publisher_public_key:
+        description: Base64 content of owner .pub file ONLY
+        type: string
+        required: false
+      publisher_fingerprint:
+        description: SHA-256 of raw Ed25519 public key, independently verified
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -26,13 +39,22 @@ jobs:
           rustup override set 1.100.1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustc --version
+      - name: Validate explicitly selected publisher public key
+        if: ${{ inputs.enable_public_updates }}
+        shell: pwsh
+        env:
+          ARK_PUBLISHER_PUBLIC_KEY_INPUT: ${{ inputs.publisher_public_key }}
+          ARK_EXPECTED_PUBLISHER_FINGERPRINT: ${{ inputs.publisher_fingerprint }}
+        run: |
+          node tools/configure-release-public-key.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Native tests, release build and isolated smoke checks
         shell: pwsh
         run: ./tools/ci-check.ps1
       - name: Upload verified unsigned build only
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: ARK-Windows-x64-verified-preview
+          name: ${{ inputs.enable_public_updates && 'ARK-Windows-x64-publisher-key-verified' || 'ARK-Windows-x64-verified-preview' }}
           path: ci-output/artifact/
           if-no-files-found: error
           retention-days: 7

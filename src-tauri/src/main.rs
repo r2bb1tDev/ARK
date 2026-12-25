@@ -817,6 +817,7 @@ fn demo_knowledge_history(target:&std::path::Path)->Result<serde_json::Value,Str
  v.knowledge_history_export(target).map_err(|e|e.to_string())
 }
 fn main(){let args:Vec<String>=std::env::args().collect();
+ if args.get(1).map(String::as_str)==Some("--release-channel-info"){if args.len()!=2{std::process::exit(1)}println!("ARK_RELEASE_CHANNEL {}",release_update::channel_receipt());return;}
  if args.get(1).map(String::as_str)==Some("--demo-knowledge-history"){if args.len()!=3{eprintln!("Provide one new output path");std::process::exit(1)}match demo_knowledge_history(std::path::Path::new(&args[2])){Ok(r)=>println!("ARK_DEMO_KNOWLEDGE_HISTORY {r}"),Err(e)=>{eprintln!("ARK DEMO HISTORY: {e}");std::process::exit(1)}}return;}
 
  if args.get(1).map(String::as_str)==Some("--fabricator-demo"){

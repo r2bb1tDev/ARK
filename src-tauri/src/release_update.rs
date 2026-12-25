@@ -11,9 +11,32 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 const FEED: &str = "https://github.com/r2bb1tDev/ARK/releases/latest/download/latest.json";
 const KEY: Option<&str> = option_env!("ARK_RELEASE_PUBLIC_KEY");
 
+// Receipt is public-only and can be inspected without initializing a vault or a window.
+fn publisher_fingerprint(key: &str) -> Option<String> {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    use sha2::{Digest, Sha256};
+    let text = String::from_utf8(STANDARD.decode(key.trim()).ok()?).ok()?;
+    let mut lines = text.trim_end().lines();
+    if !lines.next()?.starts_with("untrusted comment: ") { return None; }
+    let raw = STANDARD.decode(lines.next()?).ok()?;
+    if lines.next().is_some() || raw.len() != 42 || &raw[..2] != b"Ed" { return None; }
+    Some(format!("{:x}", Sha256::digest(&raw[10..])))
+}
+
 pub fn enabled() -> bool {
     option_env!("ARK_ENABLE_PUBLIC_UPDATES") == Some("yes")
-        && KEY.is_some_and(|k| !k.trim().is_empty())
+        && KEY.and_then(publisher_fingerprint).is_some()
+}
+
+pub fn channel_receipt() -> Value {
+    json!({
+        "schema": "ARK-RELEASE-CHANNEL-1",
+        "version": env!("CARGO_PKG_VERSION"),
+        "enabled": enabled(),
+        "publisher_fingerprint": if enabled() { KEY.and_then(publisher_fingerprint) } else { None },
+        "feed": FEED,
+        "automatic_network": false
+    })
 }
 
 pub fn register(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
@@ -141,6 +164,12 @@ pub async fn release_update_install(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn publisher_fingerprint_matches_independent_fixture() {
+        let f: Value = serde_json::from_str(include_str!("../../tools/release-signature-test.json")).unwrap();
+        assert_eq!(publisher_fingerprint(f["pubkey"].as_str().unwrap()).as_deref(), Some("bc1145082197d36ab4f11f01daa706343839530e8eae9de78bed72febed8acce"));
+        assert!(publisher_fingerprint("invalid").is_none());
+    }
     #[test]
     fn exact_asset_allowlist() {
         assert!(allowed_asset("0.5.1", &expected_url("0.5.1")));

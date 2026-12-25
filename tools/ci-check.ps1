@@ -21,6 +21,8 @@ if($LASTEXITCODE){throw 'Gesture UI test failed'}
 if($LASTEXITCODE){throw 'Contact card test failed'}
 & node tools/test-release-update-ui.cjs
 if($LASTEXITCODE -ne 0){throw 'Release update UI test failed'}
+& node tools/test-prepare-release-feed.mjs
+if($LASTEXITCODE -ne 0){throw 'Release feed staging test failed'}
 & $cargo test @flags
 if($LASTEXITCODE -ne 0){throw 'Rust tests failed'}
 $profile='release';$buildFlags=@('--release')
@@ -35,6 +37,13 @@ function Test-Native([string]$flag,[string]$name){
   Get-Content -LiteralPath $stdout,$stderr -Encoding UTF8
   if($p.ExitCode -ne 0){throw "Native $flag failed with exit $($p.ExitCode)"}
 }
+Test-Native '--release-channel-info' 'release-channel'
+$channelRaw=(Get-Content -LiteralPath (Join-Path $target 'release-channel.out') -Raw).Trim() -replace '^ARK_RELEASE_CHANNEL ',''
+$channel=$channelRaw|ConvertFrom-Json
+$expectEnabled=$env:ARK_ENABLE_PUBLIC_UPDATES -ceq 'yes'
+if($channel.schema -ne 'ARK-RELEASE-CHANNEL-1' -or $channel.enabled -ne $expectEnabled -or $channel.automatic_network -ne $false){throw 'Release channel receipt mismatch'}
+if($expectEnabled -and (!$env:ARK_EXPECTED_PUBLISHER_FINGERPRINT -or $channel.publisher_fingerprint -cne $env:ARK_EXPECTED_PUBLISHER_FINGERPRINT)){throw 'Embedded publisher fingerprint mismatch'}
+if(!$expectEnabled -and $channel.publisher_fingerprint){throw 'Unexpected publisher key in preview'}
 Test-Native '--self-check' 'vault'
 Test-Native '--node-self-check' 'node'
 Test-Native '--peer-tls-self-check' 'peer-tls'
@@ -45,6 +54,7 @@ if(!(Select-String -LiteralPath (Join-Path $target 'lifecycle.out') -SimpleMatch
 $version=(Get-Content 'src-tauri/tauri.conf.json' -Raw | ConvertFrom-Json).version
 $artifact=Join-Path $target 'artifact'
 New-Item -ItemType Directory -Path $artifact|Out-Null
+[IO.File]::WriteAllText((Join-Path $artifact 'release-channel.json'),$channelRaw+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))
 $name="ARK Workstation $version.exe"
 Copy-Item -LiteralPath $exe -Destination (Join-Path $artifact $name)
 $demoName='ARK-Civil-Demo.arkcapsule';$demoPath=Join-Path $artifact $demoName
