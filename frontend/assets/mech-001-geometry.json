@@ -1,0 +1,74 @@
+{
+  "model": "MECH-001",
+  "revision": "R1",
+  "sha256": "31cef532826a729c61b39920034890b22fc13723878f272280220beb9947d1a7",
+  "units": "mm in receipt; GLB metres",
+  "parts": [
+    {
+      "part": "SLEEVE",
+      "triangles": 384,
+      "min_mm": [
+        -14.000000432133675,
+        0,
+        -14.000000432133675
+      ],
+      "max_mm": [
+        14.000000432133675,
+        19.999999552965164,
+        14.000000432133675
+      ],
+      "closed_edge_manifold": true,
+      "positive_volume_mm3": 8015.613329891233
+    },
+    {
+      "part": "PIN",
+      "triangles": 192,
+      "min_mm": [
+        -8.00000037997961,
+        -6.000000052154064,
+        -8.00000037997961
+      ],
+      "max_mm": [
+        8.00000037997961,
+        26.000000536441803,
+        8.00000037997961
+      ],
+      "closed_edge_manifold": true,
+      "positive_volume_mm3": 6415.623791672714
+    },
+    {
+      "part": "COLLAR-A",
+      "triangles": 384,
+      "min_mm": [
+        -12.000000104308128,
+        -4.000000189989805,
+        -12.000000104308128
+      ],
+      "max_mm": [
+        12.000000104308128,
+        0,
+        12.000000104308128
+      ],
+      "closed_edge_manifold": true,
+      "positive_volume_mm3": 951.5360153733753
+    },
+    {
+      "part": "COLLAR-B",
+      "triangles": 384,
+      "min_mm": [
+        -12.000000104308128,
+        19.999999552965164,
+        -12.000000104308128
+      ],
+      "max_mm": [
+        12.000000104308128,
+        24.000000208616257,
+        12.000000104308128
+      ],
+      "closed_edge_manifold": true,
+      "positive_volume_mm3": 951.5361261467395
+    }
+  ],
+  "physical_validation": "NOT_ESTABLISHED",
+  "manufacturing_approval": false
+}

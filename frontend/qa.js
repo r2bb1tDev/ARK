@@ -170,6 +170,12 @@ try{
  const calCopy=await invoke('capsule_package_qa',{expectedSha:capsulePending.sha256});assert(calCopy.exact&&calCopy.no_overwrite&&calCopy.changed_preview_refused&&!calCopy.archive_imported&&calCopy.receipt.capsule_manifest_sha256===capsulePending.sha256&&calCopy.receipt.model_sha256===capsulePending.model_sha256&&calCopy.receipt.embedded_source_text_sha256==='afcf8e1ac119ecf8dee0fe2def4f7a14b5d056358270231a65422268140946c7'&&state.registry.length===countBefore,'CAL-001 exact capsule copy verifies original and never imports');
  assert(capsuleReadView.mesh.groups.length===3&&$('#capsule-reader-source').textContent.includes('60×40×25')&&$('#capsule-reader-source').textContent.includes('Физический образец не изготовлен'),'Three real dimensional mesh groups and explicit nominal measurements');
  $('#capsule-cancel').click();await wait(()=>!capsulePending);go('overview');
+ $('#dash-mech-demo').click();await wait(()=>state.page==='registry'&&capsulePending&&!!$('#capsule-read'));
+ assert(capsulePending.model_sha256==='31cef532826a729c61b39920034890b22fc13723878f272280220beb9947d1a7'&&state.registry.length===countBefore,'MECH-001 exact original preview, no archive mutation');
+ $('#capsule-read').click();await wait(()=>capsuleReadView?.mesh&&capsuleReadView.drawn>0,20000);
+ assert(capsuleReadView.mesh.groups.length===4&&$('#capsule-reader-source').textContent.includes('Нагрузки, материалы, допуски и физическая сборка не проверены'),'Four separate pivot parts with explicit unvalidated status');
+ $('#capsule-cancel').click();await wait(()=>!capsulePending);go('overview');
+
  $('#dash-demo').click();await wait(()=>state.page==='registry'&&capsulePending&&!!$('#capsule-confirm'));assert(capsulePending.passport.source_included&&!capsulePending.passport.private_included&&state.registry.length===countBefore,'Real built-in capsule preview does not mutate archive');
  const readFiles=state.files.length,readKnowledge=state.knowledge.length,readMessages=state.messages.length;
  $('#capsule-read').click();await wait(()=>capsuleReadView?.mesh&&capsuleReadView.drawn>100,20000);

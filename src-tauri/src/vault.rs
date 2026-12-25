@@ -978,6 +978,16 @@ impl Vault {
   v.registry_link_model("ARK-CAL-001-PASSPORT",file.id,"CAL-001","R1")?;
   v.capsule_export_pocket("ARK-CAL-001-PASSPORT",target,true)
  }
+ // Original civilian plain-bearing demonstration; independent of the personal archive.
+ pub fn demo_mech_capsule(target:&Path)->Result<Value>{
+  let temp=tempfile::tempdir()?;let model=temp.path().join("MECH-001.glb");std::fs::write(&model,include_bytes!("../../frontend/assets/mech-001.glb"))?;
+  let mut v=Vault::open(&temp.path().join("mech.sqlite"))?;let file=v.import(&model)?;
+  v.save_setting("knowledge",&serde_json::json!([{"id":"ARK-MECH-001-SOURCE","title":"MECH-001 — plain-bearing pivot / Учебный шарнир скольжения / Glidlagerled","source":"Original ARK authored geometry / R1; nominal, unvalidated","version":"R1","text":include_str!("../../frontend/assets/mech-001-reference.txt"),"type":"Учебный"}]))?;
+  v.registry_upsert(serde_json::json!({"id":"ARK-MECH-001-PASSPORT","title":"MECH-001 — educational pivot / Учебный шарнир / Utbildningsled","model":"MECH-001","revision":"R1","serial":"unknown","location":"unknown","notes":"","source_id":"ARK-MECH-001-SOURCE","components":[{"code":"SLEEVE","name":"Sleeve / Втулка / Bussning","revision":"R1"},{"code":"PIN","name":"Pin / Ось / Axel","revision":"R1"},{"code":"COLLAR-A","name":"Collar A / Кольцо A / Ring A","revision":"R1"},{"code":"COLLAR-B","name":"Collar B / Кольцо B / Ring B","revision":"R1"}]}))?;
+  v.registry_link_model("ARK-MECH-001-PASSPORT",file.id,"MECH-001","R1")?;
+  v.capsule_export_pocket("ARK-MECH-001-PASSPORT",target,true)
+ }
+
  pub fn demo_capsule(target:&Path)->Result<Value>{Self::demo_capsule_profile(target,false)}
  pub fn demo_pocket_capsule(target:&Path)->Result<Value>{Self::demo_capsule_profile(target,true)}
  fn demo_capsule_profile(target:&Path,pocket:bool)->Result<Value>{
@@ -1625,6 +1635,20 @@ impl Vault {
    let v=Vault::open(&d.path().join("recipient.sqlite")).unwrap();let p=v.capsule_preview(&cap).unwrap();assert_eq!(p["passport_present"],false);assert_eq!(p["model_present"],false);assert_eq!(p["model_sha256"],receipt["model_sha256"]);
    assert!(Vault::demo_calibration_capsule(&cap).is_err());
   }
+  #[test]
+  fn educational_pivot_capsule_exact_and_private_off(){
+   let d=tempfile::tempdir().unwrap();let cap=d.path().join("MECH-001.arkcapsule");
+   let receipt=Vault::demo_mech_capsule(&cap).unwrap();
+   let (h,raw)=Vault::capsule_read(&cap).unwrap();
+   assert_eq!(raw.as_slice(),include_bytes!("../../frontend/assets/mech-001.glb"));
+   assert_eq!(receipt["codec"],"raw");assert_eq!(receipt["private_included"],false);
+   assert_eq!(receipt["model_sha256"],"31cef532826a729c61b39920034890b22fc13723878f272280220beb9947d1a7");
+   assert_eq!(h["payload"]["object"]["payload"]["source"]["text"],include_str!("../../frontend/assets/mech-001-reference.txt"));
+   let v=Vault::open(&d.path().join("recipient.sqlite")).unwrap();let p=v.capsule_preview(&cap).unwrap();
+   assert_eq!(p["passport_present"],false);assert_eq!(p["model_present"],false);
+   assert_eq!(p["model_sha256"],receipt["model_sha256"]);assert!(Vault::demo_mech_capsule(&cap).is_err());
+  }
+
   #[test]
   fn training_kit_roundtrip(){
    let dir=tempfile::tempdir().unwrap();

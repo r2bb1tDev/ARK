@@ -23,3 +23,5 @@ This inventory is evidence of project origin and exact-byte checks, not a legal 
 Fonts referenced by system name are not font binaries distributed with the project. Original work and external works are not presumed to have the same license. See LICENSE_SCOPE.md.
 
 **Release gate:** finish author/asset rights confirmation, nested notices and exact release-package checks. Nothing in this inventory authorizes public distribution.
+
+- MECH-001 original procedural educational geometry, generator tools/generate-mech-001.mjs, GLB SHA-256 31cef532826a729c61b39920034890b22fc13723878f272280220beb9947d1a7, source and geometry receipt alongside model. No third-party model; physical validation and manufacturing approval not established.

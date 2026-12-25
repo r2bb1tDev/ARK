@@ -22,3 +22,5 @@ This branch adds an optional, manually requested update channel to the verified 
 Русский: добавлена отдельная разработка обновлений с проверкой подписанной версии; публичный канал отключён до проверки и разрешения на выпуск.
 
 Svenska: en separat utvecklingskandidat med manuella uppdateringar och versionsbunden signaturkontroll; den offentliga kanalen är avstängd tills verifiering och publiceringsbeslut.
+
+- Development candidate: MECH-001, four-part original civil educational pivot, read-only capsule and trilingual source; native verification pending.
