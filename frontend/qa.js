@@ -327,6 +327,11 @@ try{
  }else{
   $('#gesture-probe').click();await wait(()=>!gestureBusy);assert(gestureStatus==='missing'&&$('#gesture-start').disabled&&!gestureStream,'Compact edition refuses absent provider without camera');
  }
+ const train=k=>document.querySelector('[data-gesture-training="'+k+'"]').click();
+ const trainingBefore=capsuleReadView.angle.yaw;train('right');assert(capsuleReadView.angle.yaw===trainingBefore,'Camera-free rehearsal refuses movement before open');
+ train('open');train('pinch');train('right');const trainedYaw=capsuleReadView.angle.yaw;assert(trainedYaw!==trainingBefore&&!gestureStream,'Camera-free rehearsal uses the actual bounded clutch and real model orbit');
+ train('lost');train('right');assert(capsuleReadView.angle.yaw===trainedYaw&&!gestureStream,'Simulation tracking loss stops movement until new open');
+ await panelWait(s=>s.some(e=>e.slot===2&&Math.abs(e.qa?.capsule_yaw-trainedYaw)<.001));assert(true,'Camera-free rehearsal is synchronized with projected model');
  let clutch=new ArkGestureCore.Clutch();const pose=(x,ratio)=>({x,y:.5,ratio});clutch.feed(pose(.5,.7),0);clutch.feed(pose(.5,.15),40);clutch.feed(pose(.5,.15),80);clutch.feed(pose(.5,.15),120);
  let beforeGesture=capsuleReadView.angle.yaw;gestureApply(capsuleReadView,clutch.feed(pose(.54,.15),160));let afterGesture=capsuleReadView.angle.yaw;assert(afterGesture!==beforeGesture&&clutch.feed(null,200)===null&&!gestureStream,'Synthetic deliberate pinch applies only model orbit, loss freezes and camera remains off');
  await panelWait(s=>s.some(e=>e.slot===2&&Math.abs(e.qa?.capsule_yaw-afterGesture)<.001));assert(true,'Gesture-controller action reaches actual local projected GLB');

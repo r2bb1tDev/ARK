@@ -1,0 +1,8 @@
+# HoloStation H2: optional local hand control
+The compact edition offers an interactive, camera-free simulation in the read-only capsule viewer. Open, hold pinch, then use directional buttons; tracking loss stops movement until open again. The same bounded clutch drives real orbit/zoom and local projection. Mode changes reset the clutch. No file operation, system cursor or confirmation can be activated by this control. Simulated timestamps are not live sensor measurements.
+
+On a development checkout use tools/prepare-local-h2.ps1 -ProviderDirectory <verified cached 0.10.21 provider> -OutputDirectory <fresh sibling directory>. The script verifies exact source hashes and pinned runtime/model bytes, copies only approved entries, enables the local WASM/media CSP for the isolated stage, excludes the QA sample, preserves the provider license and writes a separate stage manifest. The program itself checks all six executable/runtime/model files against independent hardcoded pins before loading. This is a local technical preview, not authorization to redistribute the provider. No camera until explicit Start. No physical gesture or aerial-image validation yet.
+
+RU: тренировка жестов без камеры работает с тем же управлением учебной 3D-моделью. После потери руки нужно повторно раскрыть пальцы. Отдельная локальная сборка проверяет контрольные суммы SDK, WASM и модели; камера только по нажатию. Реальные жесты и оптика ещё не проверены.
+
+SV: gestträning utan kamera styr samma 3D-modell. Förlorad spårning kräver att greppet öppnas igen. Den lokala modulen verifierar SDK, WASM och modell; kameran startar endast på användarens begäran. Fysisk optik och handspårning är ännu inte verifierade.
