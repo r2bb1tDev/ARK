@@ -161,4 +161,44 @@ mod tests {
         drop(guard);
         assert!(acquire(&book).is_ok());
     }
+
+    #[test]
+    fn actual_updater_verifies_disposable_cli_signatures_offline() {
+        use base64::{engine::general_purpose::STANDARD, Engine};
+        use tauri::test::{mock_builder, mock_context, noop_assets};
+        let fixture: Value = serde_json::from_str(include_str!("../../tools/release-signature-test.json")).unwrap();
+        let data = STANDARD.decode(fixture["data"].as_str().unwrap()).unwrap();
+        let conf: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let config = conf["plugins"]["updater"].clone();
+        assert_eq!(config["requireSignedVersion"], true);
+        assert_eq!(config["allowDowngrades"], false);
+        assert_eq!(config["endpoints"][0], FEED);
+        assert_eq!(config["pubkey"], "");
+        // Mock runtime, no real window, vault, network, download or installer.
+        let mut ctx = mock_context(noop_assets());
+        ctx.package_info_mut().version = "0.5.1".parse().unwrap();
+        ctx.config_mut().plugins.0.insert("updater".into(), config);
+        let app = mock_builder()
+            .plugin(tauri_plugin_updater::Builder::new().pubkey(fixture["pubkey"].as_str().unwrap()).build())
+            .build(ctx).unwrap();
+        let updater = app.updater_builder().build().unwrap();
+        let metadata = |version: &str, member: &str| {
+            json!({"version":version,"url":expected_url(version),"signature":fixture[member]})
+        };
+        let restore = |version: &str, member: &str| {
+            updater.restore_update(metadata(version, member)).unwrap().unwrap()
+        };
+        let update = restore("0.5.2", "signature");
+        assert_eq!(update.version, "0.5.2");
+        assert!(update.verify(&data).is_ok());
+        let mut altered = data.clone();
+        altered[0] ^= 1;
+        assert!(update.verify(&altered).is_err());
+        assert!(restore("0.5.2", "wrong_signature").verify(&data).is_err());
+        assert!(restore("0.5.3", "signature").verify(&data).is_err());
+        assert!(restore("0.5.2", "legacy_signature").verify(&data).is_err());
+        assert!(restore("0.5.3", "forged_signature").verify(&data).is_err());
+        assert!(updater.restore_update(metadata("0.5.0", "signature")).unwrap().is_none());
+        assert!(updater.restore_update(metadata("0.5.1", "signature")).unwrap().is_none());
+    }
 }

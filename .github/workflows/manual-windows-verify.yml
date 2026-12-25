@@ -1,6 +1,12 @@
 name: ARK Windows verification
 on:
   workflow_dispatch:
+    inputs:
+      install_previous_candidates:
+        description: Test retained verified 0.5.0 and 0.5.1 installers on fresh Windows
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 jobs:
@@ -31,3 +37,35 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           include-hidden-files: false
+
+  install-acceptance:
+    if: ${{ inputs.install_previous_candidates }}
+    runs-on: windows-2025
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout exact sources including previous verified builds
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned Rust toolchain for bundler metadata
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Obtain pinned official Tauri CLI for installer bundling
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/ark-cli" --no-save --no-audit --no-fund @tauri-apps/cli@2.13.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP/ark-cli/node_modules/.bin/tauri.cmd" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Repackage exact verified binaries and test fresh-profile upgrade
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUSTUP_TOOLCHAIN: '1.100.1'
+        run: ./tools/test-install-upgrade.ps1 -Cli "$env:RUNNER_TEMP/ark-cli/node_modules/.bin/tauri.cmd"
