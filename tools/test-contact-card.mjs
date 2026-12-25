@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {generateKeyPairSync,sign,createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {verifyContact} from "./contact-card-independent.mjs";
+const {privateKey,publicKey}=generateKeyPairSync("ed25519");
+const public_key=publicKey.export({format:"der",type:"spki"}).subarray(-32).toString("hex");
+const card={public_key,schema:"ARK-CONTACT-1",signature:sign(null,Buffer.from("ARK-CONTACT-1\n"+public_key+"\n"),privateKey).toString("hex")};
+const text=JSON.stringify(card),result=verifyContact(text);
+assert.equal(result.fingerprint,createHash("sha256").update(Buffer.from(public_key,"hex")).digest("hex"));
+assert.equal(result.trust_established,false);
+assert.throws(()=>verifyContact(JSON.stringify({...card,signature:"0".repeat(128)})));
+assert.throws(()=>verifyContact(JSON.stringify({...card,public_key:"0".repeat(64)})));
+assert.throws(()=>verifyContact(JSON.stringify({...card,extra:true})));
+assert.throws(()=>verifyContact(text.replace('"schema":','"schema":"ARK-CONTACT-1","schema":')));
+assert.throws(()=>verifyContact("x".repeat(1025)));
+const fixture=readFileSync(new URL("./contact-card-test.json",import.meta.url),"utf8");
+assert(verifyContact(fixture).verified);
+console.log("CONTACT_CARD_TESTS_PASS: independent Ed25519 verification, tampering, duplicate and extra fields, size, shared public fixture");

@@ -26,3 +26,5 @@ Svenska: en separat utvecklingskandidat med manuella uppdateringar och versionsb
 - Development candidate: MECH-001, four-part original civil educational pivot, read-only capsule and trilingual source; native verification pending.
 
 - H2: camera-free interactive gesture rehearsal using the same clutch as real tracking, mirrored to local display; local optional staging validates pinned SDK, both WASM variants and model before import. Native and live-camera verification pending.
+
+- Offline node contact cards: independently verifiable Ed25519 proof of possession, no private metadata, separate fingerprint confirmation and explicit local pin; native tests pending.

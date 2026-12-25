@@ -1,0 +1,9 @@
+# ARK-CONTACT-1 — offline node introduction
+A bounded JSON card (maximum 1024 UTF-8 bytes) with schema = ARK-CONTACT-1, lowercase hex Ed25519 public key (32 bytes), and lowercase hex signature (64 bytes). The signed message is UTF-8 "ARK-CONTACT-1\n" + public_key + "\n", with literal LF bytes. The fingerprint is SHA-256 of the raw 32-byte public key. Workstation emits a compact canonical object in order public_key, schema, signature. The independent Node reader accepts this canonical layout (optional whitespace between tokens). No name, IP, private key, archive, credentials, or device metadata is included; the public key itself is a persistent pseudonymous identifier. The static proof does not establish a person's identity, liveness or trust.
+
+In Noosphere → Signatures and node keys, create and copy the card manually. On another node paste and verify offline. Compare the full fingerprint with the owner independently, enter it and a local-only label and explicitly pin. Native code re-verifies exact input bytes, refuses a changed digest, own key, or any previously registered/revoked key; peek does not write the registry. This does not start TLS, discover peers, send data or import an archive. Existing signed package import uses the pinned key. No central account required.
+
+RU: карточка знакомит автономные узлы до первого обмена. Подпись не заменяет независимую сверку отпечатка; ввод имени и подтверждение закрепления обязательны. Сеть не используется.
+SV: nodkort verifieras offline; jämför fingeravtrycket separat, ange lokalt namn och fäst nyckeln uttryckligen. Ingen nätverksanslutning eller automatisk import.
+
+Independent verifier: node tools/contact-card-independent.mjs CARD.json. Native/independent shared synthetic public test fixture only, no private key. Physical two-device acceptance pending.

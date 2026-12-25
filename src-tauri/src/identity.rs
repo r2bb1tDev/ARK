@@ -48,7 +48,38 @@ pub fn verify(package:&Path,sig_path:&Path)->Result<Value>{
  signature::UnparsedPublicKey::new(&signature::ED25519,&key).verify(&statement(&kind,&digest,bytes,public),&sig).map_err(|_|"Invalid Ed25519 signature")?;
  Ok(json!({"verified":true,"fingerprint":fingerprint(&key),"public_key":public,"sha256":digest,"bytes":bytes,"kind":kind}))
 }
+/// Static proof of possession; the card proves neither a person's identity nor liveness.
+fn contact_statement(public:&str)->Vec<u8>{format!("ARK-CONTACT-1\n{public}\n").into_bytes()}
+pub fn contact_create(key_path:&Path)->Result<String>{
+ let key=load_key(key_path)?;let public=hex(key.public_key().as_ref());
+ Ok(serde_json::to_string(&json!({"schema":"ARK-CONTACT-1","public_key":public,"signature":hex(key.sign(&contact_statement(&public)).as_ref())}))?)
+}
+pub fn contact_verify(text:&str)->Result<Value>{
+ if text.len()>1024{return Err("Contact card exceeds size limit".into())}
+ #[derive(serde::Deserialize)] #[serde(deny_unknown_fields)]
+ struct Contact{schema:String,public_key:String,signature:String}
+ let card:Contact=serde_json::from_str(text)?;
+ if card.schema!="ARK-CONTACT-1"{return Err("Unsupported contact card".into())}
+ let key=decode(&card.public_key,32)?;let sig=decode(&card.signature,64)?;
+ signature::UnparsedPublicKey::new(&signature::ED25519,&key).verify(&contact_statement(&card.public_key),&sig).map_err(|_|"Invalid contact signature")?;
+ Ok(json!({"verified":true,"fingerprint":fingerprint(&key),"public_key":card.public_key,"card_sha256":hex(&Sha256::digest(text.as_bytes())),"network_used":false,"trust_established":false}))
+}
 #[cfg(test)]mod tests{
+ #[test]fn contact_card_strict_and_separate_from_package_signatures(){
+  let d=tempfile::tempdir().unwrap();let key=d.path().join("a.pk8");let b=d.path().join("b.pk8");
+  let a_status=super::create(&key).unwrap();let b_status=super::create(&b).unwrap();
+  assert!(super::contact_verify(include_str!("../../tools/contact-card-test.json")).unwrap()["verified"]==true);let text=super::contact_create(&key).unwrap();let verified=super::contact_verify(&text).unwrap();
+  assert_eq!(verified["fingerprint"],a_status["fingerprint"]);assert_eq!(verified["network_used"],false);assert_eq!(verified["trust_established"],false);
+  let mut v:serde_json::Value=serde_json::from_str(&text).unwrap();assert_eq!(v.as_object().unwrap().len(),3);
+  v["public_key"]=b_status["public_key"].clone();assert!(super::contact_verify(&v.to_string()).is_err());
+  let mut v:serde_json::Value=serde_json::from_str(&text).unwrap();v["extra"]=true.into();assert!(super::contact_verify(&v.to_string()).is_err());
+  assert!(super::contact_verify(&"x".repeat(1025)).is_err());
+  let data=d.path().join("demo.arkdelta");std::fs::write(&data,b"educational").unwrap();let sig=d.path().join("demo.arksig");super::sign(&key,&data,&sig).unwrap();let s:serde_json::Value=serde_json::from_slice(&std::fs::read(sig).unwrap()).unwrap();let wrong=serde_json::json!({"schema":"ARK-CONTACT-1","public_key":s["public_key"],"signature":s["signature"]});assert!(super::contact_verify(&wrong.to_string()).is_err());
+  let mut receiver=crate::vault::Vault::open(&d.path().join("receiver.db")).unwrap();let fp=verified["fingerprint"].as_str().unwrap();
+  assert_eq!(receiver.peer_key_status(fp).unwrap(),"unknown");assert!(receiver.pin_peer(&verified,"wrong","lab").is_err());
+  receiver.pin_peer(&verified,fp,"Civil lab").unwrap();assert_eq!(receiver.peer_key_status(fp).unwrap(),"pinned");
+  receiver.revoke_peer(fp).unwrap();assert!(receiver.pin_peer(&verified,fp,"lab").is_err());
+ }
  use super::*;
 
  #[cfg(windows)] #[test] fn new_identity_protected_legacy_not_rewritten(){

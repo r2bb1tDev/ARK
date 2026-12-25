@@ -17,6 +17,8 @@ foreach($file in Get-ChildItem -LiteralPath 'frontend' -Filter '*.js' -File){& n
 if($LASTEXITCODE -ne 0){throw 'Gesture controller test failed'}
 & node tools/test-gesture-ui.cjs
 if($LASTEXITCODE){throw 'Gesture UI test failed'}
+& node tools/test-contact-card.mjs
+if($LASTEXITCODE){throw 'Contact card test failed'}
 & node tools/test-release-update-ui.cjs
 if($LASTEXITCODE -ne 0){throw 'Release update UI test failed'}
 & $cargo test @flags
